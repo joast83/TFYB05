@@ -2232,38 +2232,93 @@ $\varepsilon_1$ och $\varepsilon_2$ används här som relativa permittiviteter, 
         learning_goal="Härleda fältet från en ändlig rak ledare och se hur Biot–Savart, vektorpotential och Ampères lag hänger ihop.",
         concepts=("Biot–Savarts lag", "vektorpotential", "Ampères lag"),
         start_here='Skriv Biot–Savarts lag B(r)=μ₀I/(4π)∫ dℓ′×(r−r′)/|r−r′|³. Identifiera dℓ′, separationsvektorn, dess belopp och gränserna. För potentialvägen används A(r)=μ₀I/(4π)∫dℓ′/|r−r′| och B=∇×A. Beräkna bidraget från det raka segmentet −L<z′<L, med ström i +z-riktningen. Uppgiften anger att segmentet är en del av en sluten krets; returledningens bidrag ingår inte här.',
-        hint_titles=('Linjeelement och korsprodukt', 'Vägen via vektorpotentialen', 'Gränsen för lång ledare'),
+        hint_titles=(
+            r"""Del (a) · Identifiera integralens delar""",
+            r"""Del (a) · Integrera och ta gränsvärdet""",
+            r"""Del (b) · Beräkna först vektorpotentialen""",
+            r"""Del (b) · Ta rotationen av det beräknade fältet""",
+            r"""Del (c) · Välj Ampereslingan""",
+            r"""Del (c) · Förenkla cirkulationsintegralen""",
+        ),
         hints=(
-            r"""Välj källelement och separationsvektor:
+            r"""Utgå från Biot–Savarts lag för segmentets bidrag:
 
 $$
-\mathrm d\overline\ell^{\prime}=\mathrm dz^{\prime}\,\hat z,
-\qquad
-\overline s=R\hat R+(z-z^{\prime})\hat z.
+\overline B(\overline r)=\frac{\mu_0I}{4\pi}
+\int_C\frac{\mathrm d\overline\ell'\times(\overline r-\overline r')}
+{|\overline r-\overline r'|^3}.
 $$
 
-Korsprodukten
+Låt källpunkten löpa längs segmentet i strömriktningen:
 
 $$
-\mathrm d\overline\ell^{\prime}\times\overline s=R\,\mathrm dz^{\prime}\,\hat\phi
+\begin{aligned}
+\overline r'&=z'\hat z,\qquad -L\leq z'\leq L,\\
+\mathrm d\overline\ell'&=\mathrm dz'\,\hat z,\\
+\overline r-\overline r'&=R\hat R+(z-z')\hat z,\\
+|\overline r-\overline r'|&=\sqrt{R^2+(z-z')^2}.
+\end{aligned}
 $$
 
-bestämmer riktningen och lämnar en skalär integral över $z^{\prime}$.""",
-            r"""För vektorpotentialen:
+Observationskoordinaterna $R,z$ hålls fasta; $z'$ är integrationsvariabeln.""",
+            r"""Beräkna korsprodukten innan du integrerar:
 
 $$
-A_z=\frac{\mu_0 I}{4\pi}
-\int_{-L}^{L}\frac{\mathrm dz^{\prime}}{\sqrt{R^2+(z-z^{\prime})^2}}.
+\mathrm d\overline\ell'\times(\overline r-\overline r')
+=R\,\mathrm dz'\,\hat\phi.
 $$
 
-Segmentbidraget har bara z-komponent, så
+Biot–Savart ger därför segmentbidraget
 
 $$
-B_\phi=-\frac{\partial A_z}{\partial R}.
+B_\phi(R,z)=\frac{\mu_0IR}{4\pi}
+\int_{-L}^L\frac{\mathrm dz'}{[R^2+(z-z')^2]^{3/2}}.
 $$
 
-I del (b) får du sätta $z=0$ innan denna radialderivata tas.""",
-            r"""Ta $L\to\infty$ i segmentresultatet. För den idealiserade oändliga ledaren i del (c) ger Ampères lag $B_\phi\,2\pi R=\mu_0I$, med strömriktningen bestämd av högerhandsregeln.""",
+Använd exempelvis $u=z'-z$ och sätt in båda gränserna. Ta först därefter $L\to\infty$, som också efterfrågas i del (a).""",
+            r"""Börja om från vektorpotentialens källintegral:
+
+$$
+\overline A(\overline r)=\frac{\mu_0I}{4\pi}
+\int\frac{\mathrm d\overline\ell'}{|\overline r-\overline r'|}.
+$$
+
+Återanvänd linjeelementet och avståndet från (a). Alla linjeelement pekar i $z$-riktningen, så segmentet ger bara $A_z$:
+
+$$
+A_z(R,z)=\frac{\mu_0I}{4\pi}
+\int_{-L}^L\frac{\mathrm dz'}{\sqrt{R^2+(z-z')^2}}.
+$$
+
+Beräkna integralen först. I (b) får du sätta $z=0$, men behåll $R$ som variabel eftersom nästa steg kräver dess radialberoende.""",
+            r"""När $\overline A$ är beräknat används metodens andra steg:
+
+$$
+\overline B=\nabla\times\overline A.
+$$
+
+Här är $A_R=A_\phi=0$ och $A_z$ oberoende av $\phi$. Rotationen i cylindriska koordinater reduceras därför till
+
+$$
+\overline B=-\frac{\partial A_z}{\partial R}\,\hat\phi.
+$$
+
+Derivera ditt färdiga uttryck för $A_z(R,0)$ och jämför med Biot–Savartresultatet vid $z=0$. Rotationssteget är sambandet som gör om den beräknade vektorpotentialen till magnetfält.""",
+            r"""I (c) är ledaren oändligt lång redan från början. Utgå från
+
+$$
+\oint_C\overline B\cdot\mathrm d\overline\ell=\mu_0I_{\mathrm{in}}.
+$$
+
+Välj en cirkel med radie $R$ kring ledaren. Den oändliga ledarens symmetri gör fältet azimutalt och dess komponent $B_\phi$ lika stor över hela cirkeln. Den omslutna strömmen är $I$.""",
+            r"""Skriv linjeelementet på cirkeln som $\mathrm d\overline\ell=R\,\mathrm d\phi\,\hat\phi$. Då blir
+
+$$
+\int_0^{2\pi}B_\phi(R)R\,\mathrm d\phi
+=2\pi R B_\phi(R)=\mu_0I.
+$$
+
+Lös efter $B_\phi$ och jämför med gränsvärdet i (a). Ampères lag gäller det fullständiga stationära strömsystemets fält. För ett ändligt segment kan du inte tillskriva enbart segmentbidraget hela den omslutna strömmen och bortse från returledningen.""",
         ),
         self_checks=(
             r"""Vid $z=0$ ska de två ändpunktsbidragen vara lika. För $L\gg R,|z|$ ska resultatet närma sig $\frac{\mu_0I}{2\pi R}$; vid $I=0$ blir fältet noll.""",
@@ -2271,13 +2326,13 @@ I del (b) får du sätta $z=0$ innan denna radialderivata tas.""",
         ),
         common_pitfall='Att förklara Ampèreproblemet med att ett ändligt segment saknar rotationssymmetri. Segmentbidraget har sådan symmetri, men Ampères magnetostatiska lag gäller den fullständiga stationära strömkretsens fält, inte ett öppet segment isolerat.',
         geometry_hint=r"""R är vinkelrätt avstånd till z-axeln och z är observationspunktens höjd; $z^{\prime}$ är källkoordinat. Markera båda ändarna ±L. Hela ledarens längd är 2L.""",
-        setup_hint=r"""Skriv
+        setup_hint=r"""Välj den del du arbetar med:
 
-$$
-B_\phi=\frac{\mu_0IR}{4\pi}\int_{-L}^L\frac{\mathrm dz^{\prime}}{[R^2+(z-z^{\prime})^2]^{3/2}}.
-$$
+**(a) Biot–Savart:** Sätt in linjeelement, separationsvektor och gränser i fältintegralen; korsprodukten ger riktningen före integrationen.
 
-Kontrollera ändpunkterna med $u=z^{\prime}-z$. I potentialvägen ska curl ge minus radialderivatan av $A_z$.""",
+**(b) Vektorpotential:** Beräkna först $A_z$ från källintegralen. Ta sedan rotationen av det färdiga uttrycket. Här återstår $B_\phi=-\partial A_z/\partial R$.
+
+**(c) Ampère:** Använd den oändliga ledarens symmetri för att förenkla cirkulationsintegralen. Kontrollera resultatet mot gränsen $L\to\infty$ i (a).""",
     ),
     "SquareLoopOnAxis": G(
         problem_id="6.2",
@@ -2286,26 +2341,44 @@ Kontrollera ändpunkterna med $u=z^{\prime}-z$. I potentialvägen ska curl ge mi
         start_here='Skriv B(r)=μ₀I/(4π)∮ dℓ′×(r−r′)/|r−r′|³. Identifiera källpunkt och riktat linjeelement för var och en av kvadratens fyra sidor innan komponenterna summeras. Välj först strömriktning uttryckligt. Appens positiva I går moturs sedd från +z och ger B_z>0, i samma teckenkonvention som det lagrade facit. Uppgiftstextens formulering medurs är inte entydigt förenlig med detta; om du menar medurs sedd från +z ska vektorsvaret få motsatt tecken.',
         hint_titles=('Parametrisera en sida', 'Vilka komponenter ska adderas?', 'Sätt fältpunkten i centrum'),
         hints=(
-            r"""Placera hörnen vid $(\pm a/2,\pm a/2,0)$. Medurs sedd från +z är uppgiftens riktning; det tryckta facit använder motsatt tecken. För att jämföra med facit väljer vi här moturs. För nederkanten använder du
+            r"""Börja med Biot–Savarts lag för hela slingan:
 
 $$
-\overline r^{\prime}=(x^{\prime},-a/2,0),
-\qquad
-\mathrm d\overline\ell^{\prime}=\mathrm dx^{\prime}\,\hat x,
-\qquad
--a/2\leq x^{\prime}\leq a/2.
+\overline B(\overline r)=\frac{\mu_0I}{4\pi}
+\oint_C\frac{\mathrm d\overline\ell'\times(\overline r-\overline r')}
+{|\overline r-\overline r'|^3}.
 $$
 
-Med $\overline r=(0,0,z)$ blir
+Placera hörnen vid $(\pm a/2,\pm a/2,0)$. Medurs sedd från $+z$ är uppgiftens riktning; det tryckta facit använder motsatt tecken. För jämförelsen med facit räknar vi här moturs och vänder svarets tecken för medurs ström. Nederkanten parametriseras då som
 
 $$
 \begin{aligned}
-\overline r-\overline r^{\prime}&=(-x^{\prime},a/2,z),\\
-|\overline r-\overline r^{\prime}|&=\sqrt{x^{\prime2}+a^2/4+z^2}.
+\overline r'&=(x',-a/2,0),&
+\mathrm d\overline\ell'&=\mathrm dx'\hat x,\\
+\overline r-\overline r'&=(-x',a/2,z),&
+|\overline r-\overline r'|&=\sqrt{x'^2+a^2/4+z^2},\\
+-a/2&\leq x'\leq a/2.
 \end{aligned}
-$$""",
-            'Integrera en sidas Biot–Savartbidrag och ta dess z-komponent. Vid summering över fyra sidor tar tvärkomponenterna ut varandra, men z-komponenterna adderas.',
-            r"""Använd det allmänna uttrycket längs axeln och sätt sedan $z=0$ i del (b). Där ska $a=3{,}0\,\mathrm m$ och $I=10\,\mathrm A$ användas, oavsett vilka utforskningsparametrar som valts i appen.""",
+$$
+
+Här är $\overline r=(0,0,z)$ fast under integrationen.""",
+            r"""Korsprodukten för nederkanten är
+
+$$
+\mathrm d\overline\ell'\times(\overline r-\overline r')
+=\left(\frac a2\hat z-z\hat y\right)\mathrm dx'.
+$$
+
+De fyra sidornas tvärkomponenter tar ut varandra på axeln. Bara deras lika stora $z$-komponenter får multipliceras med fyra:
+
+$$
+B_z(z)=4\frac{\mu_0I}{4\pi}
+\int_{-a/2}^{a/2}
+\frac{(a/2)\,\mathrm dx'}{(x'^2+a^2/4+z^2)^{3/2}}.
+$$
+
+Integrera med $z$ konstant. Du kan återanvända den primitiva funktion som togs fram för den raka ledaren i 6.1(a).""",
+            r"""Använd det integrerade axelfältet och sätt sedan $z=0$ i del (b). Där ska $a=3{,}0\,\mathrm m$ och $I=10\,\mathrm A$ användas. Kontrollera riktningen med högerhandsregeln innan du jämför tecknet med facit.""",
         ),
         self_checks=(
             r"""$B_z$ ska vara jämn i z: på båda sidor om slingan pekar axelfältet åt samma håll för en given strömriktning. Om strömmen vänds byter $B_z$ tecken.""",
@@ -2313,13 +2386,15 @@ $$""",
         ),
         common_pitfall=r"""Att multiplicera hela fältvektorn från en sida med fyra, eller förväxla sidlängden a med halva sidlängden $a/2$. Bestäm strömriktningen innan tecknet jämförs med facit.""",
         geometry_hint='Se slingan från +z och rita en strömpil på varje sida. Höger tumme ger slingans axelfält. Positivt I i appens modell betyder moturs sedd från +z; ett negativt I vänder pilar och fält.',
-        setup_hint=r"""För sidan $y=-a/2$ med ström i +x blir
+        setup_hint=r"""För nederkanten med ström i $+x$ och fältpunkt $(0,0,z)$ är den fullständiga komponentintegralen
 
 $$
-\mathrm dB_z=\frac{\mu_0I(a/2)\,\mathrm dx^{\prime}}{4\pi(x^{\prime2}+a^2/4+z^2)^{3/2}}.
+B_{z,\mathrm{sida}}=\frac{\mu_0I}{4\pi}
+\int_{-a/2}^{a/2}
+\frac{(a/2)\,\mathrm dx'}{(x'^2+a^2/4+z^2)^{3/2}}.
 $$
 
-Integrera $x^{\prime}$ från $-a/2$ till $a/2$ och multiplicera z-komponenten med fyra.""",
+Summera sedan de fyra sidornas $z$-komponenter. Faktor fyra gäller inte hela fältvektorn från en sida.""",
     ),
     "RightAngleWireCorner": G(
         problem_id="6.3",
@@ -2328,7 +2403,16 @@ Integrera $x^{\prime}$ från $-a/2$ till $a/2$ och multiplicera z-komponenten me
         start_here='Skriv B(r)=μ₀I/(4π)∫ dℓ′×(r−r′)/|r−r′|³ för vardera ledardelen. Identifiera deras separata parametriseringar och integrationsgränser; addera vektorerna efter integrationen. Dela ledaren i två halv-oändliga raka delar. I appens koordinater går positiv ström längs +x från negativa x-axeln till hörnet och sedan vidare längs +y. Punkten är (0,0,h).',
         hint_titles=('Två parametriseringar', 'Korsprodukternas riktningar', 'Summera vektorerna'),
         hints=(
-            r"""För den inkommande delen är källpunkten och dess bidrag
+            r"""Börja med Biot–Savarts lag och dela integrationsvägen vid hörnet:
+
+$$
+\overline B(\overline r)=\frac{\mu_0I}{4\pi}
+\left(\int_{C_1}+\int_{C_2}\right)
+\frac{\mathrm d\overline\ell'\times(\overline r-\overline r')}
+{|\overline r-\overline r'|^3}.
+$$
+
+För den inkommande delen är källpunkten och linjeelementet
 
 $$
 \begin{aligned}
@@ -2361,7 +2445,18 @@ $$
 h\,\mathrm dy^{\prime}\hat x.
 $$
 
-Avstånden är $\sqrt{x^{\prime2}+h^2}$ respektive $\sqrt{y^{\prime2}+h^2}$. Sätt in dessa i varsin Biot–Savartintegral och integrera över respektive halvlinje.""",
+Avstånden är $\sqrt{x^{\prime2}+h^2}$ respektive $\sqrt{y^{\prime2}+h^2}$. Sätt in dem med respektive gränser:
+
+$$
+\begin{aligned}
+B_y&=-\frac{\mu_0I}{4\pi}
+\int_{-\infty}^0\frac{h\,\mathrm dx'}{(x'^2+h^2)^{3/2}},\\
+B_x&=\frac{\mu_0I}{4\pi}
+\int_0^\infty\frac{h\,\mathrm dy'}{(y'^2+h^2)^{3/2}}.
+\end{aligned}
+$$
+
+Här hålls $h$ fast under båda integrationerna.""",
             r"""För $h>0$ ger vardera integral faktorn $1/h$ efter att h i täljaren räknats med. Summera vektorerna och beräkna sedan beloppet från komponenternas kvadratsumma. Sätt $h=0{,}050\,\mathrm m$ och $I=5\,\mathrm A$ sist.""",
         ),
         self_checks=(
@@ -2391,24 +2486,59 @@ $$""",
         problem_id="6.5",
         learning_goal="Ersätta ett brett strömförande band med en kontinuerlig samling parallella linjeströmmar.",
         concepts=("superposition", "ytström", "oändlig rak ledare"),
-        start_here='Skriv superpositionen B=∫dB med dB=μ₀ dI φ̂/(2πs) för en oändlig rak deltråd. Identifiera delströmmen dI, avståndet s och riktningen φ̂ för varje källäge; komponenterna måste uttryckas i samma bas. Välj ström i +z och bandbredd längs x från −a till a. Betrakta tvärsnittet i xy-planet; uppgiftens två punkter kan då väljas som (2a,0) och (0,2a).',
+        start_here=r"""Börja med Biot–Savarts ytströmsintegral. Identifiera $\overline J_s=I\hat z/(2a)$, källpunkten $(x',0,z')$, separationsvektorn och gränserna. Integrera först längs bandet och sedan över dess bredd. Deltrådsfältet från 6.1 är samma första integral, redan utförd.""",
         hint_titles=('Strömmen i en smal remsa', 'Punkten bredvid bandet', 'Punkten ovanför bandet'),
         hints=(
-            r"""En remsa med bredd $\mathrm dx^{\prime}$ bär
+            r"""Börja med Biot–Savarts lag för en ytström. Låt strömmen gå i $+z$, bandbredden längs $x$ och observationspunkten vara $\overline r=(x,y,0)$:
 
 $$
-\mathrm dI=\frac{I}{2a}\,\mathrm dx^{\prime}.
+\overline B(\overline r)=\frac{\mu_0}{4\pi}
+\int_S\frac{\overline J_s(\overline r')\times(\overline r-\overline r')}
+{|\overline r-\overline r'|^3}\,\mathrm dS'.
 $$
 
-Fältet från varje lång tråd har belopp
+Identifiera delarna:
 
 $$
-\frac{\mu_0\,\mathrm dI}{2\pi s},
+\begin{aligned}
+\overline J_s&=\frac I{2a}\hat z,&
+\overline r'&=(x',0,z'),\\
+\mathrm dS'&=\mathrm dx'\,\mathrm dz',&
+\overline r-\overline r'&=(x-x',y,-z'),\\
+|\overline r-\overline r'|&=\sqrt{(x-x')^2+y^2+z'^2},\\
+-a&\leq x'\leq a,&-\infty&<z'<\infty.
+\end{aligned}
 $$
 
-men riktningen beror på observationspunkten.""",
-            r"""I punkten (2a,0) pekar alla bidrag i +y för $I>0$. Integrera $\frac1{2a-x^{\prime}}$ från −a till a; detta ger en logaritm.""",
-            r"""I punkten (0,2a) tar y-komponenterna ut varandra för $x^{\prime}$ och −$x^{\prime}$. X-komponenterna adderas i −x. Projektionen ger en integral med nämnaren $x^{\prime2}+(2a)^2$ och därmed en arctan.""",
+Integrera först längs $z'$. Det är samma långledarintegral som i 6.1(a). Kvar blir integralen över bandbredden; ingen fältderivata behövs.""",
+            r"""Efter integrationen längs varje rak deltråd är
+
+$$
+\overline B(x,y)=\frac{\mu_0I}{4\pi a}
+\int_{-a}^{a}
+\frac{-y\hat x+(x-x')\hat y}{(x-x')^2+y^2}\,\mathrm dx'.
+$$
+
+I del (a) är $(x,y)=(2a,0)$, så
+
+$$
+B_y(2a,0)=\frac{\mu_0I}{4\pi a}
+\int_{-a}^{a}\frac{\mathrm dx'}{2a-x'}.
+$$
+
+Alla bidrag pekar i $+y$ för $I>0$. Integrera och sätt in båda gränserna; logaritmens argument ska bli dimensionslöst.""",
+            r"""I del (b) är $(x,y)=(0,2a)$. Sätt in punkten i samma vektorintegral:
+
+$$
+\begin{aligned}
+B_x(0,2a)&=-\frac{\mu_0I}{4\pi a}
+\int_{-a}^{a}\frac{2a\,\mathrm dx'}{x'^2+4a^2},\\
+B_y(0,2a)&=-\frac{\mu_0I}{4\pi a}
+\int_{-a}^{a}\frac{x'\,\mathrm dx'}{x'^2+4a^2}=0.
+\end{aligned}
+$$
+
+Den andra integranden är udda. Den första är jämn och ger en arctan; dess minustecken anger fältriktningen för positiv ström.""",
         ),
         self_checks=(
             'Vid fast observationsavstånd mycket större än a ska bandet likna en linjeström med total ström I. Håll avståndet fast när denna gräns tas, inte punkten 2a.',
@@ -2416,13 +2546,23 @@ men riktningen beror på observationspunkten.""",
         ),
         common_pitfall='Att summera trådarnas fältbelopp i normalplanet utan att projicera vektorerna. Olika remsors fält pekar åt olika håll och vissa komponenter tar ut varandra.',
         geometry_hint=r"""I tvärsnittet är strömmen ut ur bilden för $I>0$, markerad med ⊙. Den går längs bandet, inte tvärs över bredden 2a. Punkten i del (a) ligger utanför bandet, inte inne i metallremsan.""",
-        setup_hint=r"""Använd
+        setup_hint=r"""Sätt in ytström, separationsvektor och gränser direkt i Biot–Savart:
 
 $$
-\mathrm d\overline B=\frac{\mu_0\,\mathrm dI}{2\pi[(x-x^{\prime})^2+y^2]}\left[-y\hat x+(x-x^{\prime})\hat y\right].
+\overline B(x,y)=\frac{\mu_0I}{8\pi a}
+\int_{-a}^{a}\int_{-\infty}^{\infty}
+\frac{-y\hat x+(x-x')\hat y}
+{[(x-x')^2+y^2+z'^2]^{3/2}}\,\mathrm dz'\,\mathrm dx'.
 $$
 
-Sätt in respektive observationspunkt och integrera $x^{\prime}$ över bandbredden.""",
+Med $s^2=(x-x')^2+y^2>0$ ger den inre integralen
+
+$$
+\int_{-\infty}^{\infty}\frac{\mathrm dz'}{(s^2+z'^2)^{3/2}}
+=\frac{2}{s^2}.
+$$
+
+Därefter återstår breddintegralen i ledtråd 2. Om du i stället använder deltrådar är $\mathrm dI=I\,\mathrm dx'/(2a)$ strömmen i en smal remsa, inte en derivata att lösa för.""",
     ),
     "CircularArcOnAxis": G(
         problem_id="6.8",
@@ -2431,7 +2571,15 @@ Sätt in respektive observationspunkt och integrera $x^{\prime}$ över bandbredd
         start_here='Skriv Biot–Savarts lag B(r)=μ₀I/(4π)∫ dℓ′×(r−r′)/|r−r′|³. Identifiera bågens parametrisering, det riktade linjeelementet och vinkelgränserna före korsprodukten. Beräkna bara den krökta delens bidrag i del (a). Appens båge ligger i första kvadranten med φ från 0 till π/2 och positiv I i riktning mot ökande φ, vilket ger det lagrade facits komponenter.',
         hint_titles=('Bågens variabla tangent', 'Integrera en kvartsbåge', 'Jämför med ett helt varv'),
         hints=(
-            r"""Parametrisera bågen och separationsvektorn:
+            r"""Börja med Biot–Savarts lag för den krökta delen:
+
+$$
+\overline B(\overline r)=\frac{\mu_0I}{4\pi}
+\int_C\frac{\mathrm d\overline\ell'\times(\overline r-\overline r')}
+{|\overline r-\overline r'|^3}.
+$$
+
+Parametrisera bågen och separationsvektorn:
 
 $$
 \begin{aligned}
@@ -2449,7 +2597,15 @@ $$
 =(az\cos\phi,az\sin\phi,a^2)\,\mathrm d\phi.
 $$
 
-Integrera komponenterna separat över $0\leq\phi\leq\pi/2$; en kvartsbåge saknar helcirkelns möjlighet att släcka alla tvärkomponenter.""",
+Sätt in i Biot–Savarts lag med bågens gränser:
+
+$$
+\overline B=\frac{\mu_0I}{4\pi(a^2+z^2)^{3/2}}
+\int_0^{\pi/2}
+(az\cos\phi\,\hat x+az\sin\phi\,\hat y+a^2\hat z)\,\mathrm d\phi.
+$$
+
+Integrera varje komponent. En kvartsbåge saknar helcirkelns möjlighet att släcka alla tvärkomponenter.""",
             r"""För del (b), integrera samma uttryck över $0\leq\phi\leq2\pi$. Sinus- och cosinustermerna försvinner, medan z-komponenten summeras över hela varvet.""",
         ),
         self_checks=(
@@ -2458,37 +2614,71 @@ Integrera komponenterna separat över $0\leq\phi\leq\pi/2$; en kvartsbåge sakna
         ),
         common_pitfall='Att ta en fjärdedel av helcirkelns hela fältvektor för alla z. Det ger rätt z-komponent men missar kvartsbågens tvärfält. Lägg inte heller till de raka ledarnas bidrag när frågan gäller bågen ensam.',
         geometry_hint='Rita bågen från (a,0) till (0,a) och observationspunkten (0,0,z). Kontrollera hur din kursfigur orienterar bågen: om koordinater eller strömriktning ändras måste även komponenterna ändras.',
-        setup_hint=r"""Sätt den gemensamma nämnaren $(a^2+z^2)^{3/2}$ utanför integralen. Integrera $az\cos\phi$, $az\sin\phi$ och $a^2$ var för sig. På så sätt kan tecken och symmetri kontrolleras innan beloppet beräknas.""",
+        setup_hint=r"""Sätt in parametrisering och korsprodukt i Biot–Savart:
+
+$$
+\overline B(0,0,z)=\frac{\mu_0I}{4\pi(a^2+z^2)^{3/2}}
+\int_0^{\pi/2}
+\left(az\cos\phi\,\hat x+az\sin\phi\,\hat y+a^2\hat z\right)\,\mathrm d\phi.
+$$
+
+Här är $z$ fast medan $\phi$ varierar. För helcirkeln byts endast den övre gränsen till $2\pi$. Integrera komponenterna innan beloppet beräknas.""",
     ),
     "RotatingChargedDisk": G(
         problem_id="6.13",
         learning_goal="Omvandla en roterande ytladdning till en kontinuerlig fördelning av cirkulära strömslingor.",
         concepts=("ytladdning", "konvektionsström", "strömslinga"),
         start_here='Skriv Biot–Savarts lag och definitionen dI=dQ/τ för en roterande laddningsring, med τ=2π/|ω| för periodens belopp. Identifiera ringens laddningselement, radie och signerade strömriktning innan ringbidragen integreras. Dela skivan i tunna ringar. Använd signerad ytladdning ρs och låt ω vara positiv för rotation moturs sedd från +z; då följer den konventionella strömmens tecken av produkten ρsω.',
-        hint_titles=('Från ringladdning till ringström', 'Summera ringarnas fält', 'Radialintegralens undre gräns'),
+        hint_titles=(
+            r"""Identifiera ytströmmen och geometrin""",
+            r"""Integrera först runt varje ring""",
+            r"""Integrera över skivans radie""",
+        ),
         hints=(
-            r"""En ring med radie r och bredd dr har
+            r"""Börja med Biot–Savarts lag för den ström som den roterande ytladdningen ger:
 
 $$
-\mathrm dq=\rho_s\,2\pi r\,\mathrm dr.
+\overline B(\overline r)=\frac{\mu_0}{4\pi}
+\int_S\frac{\overline J_s(\overline r')\times(\overline r-\overline r')}
+{|\overline r-\overline r'|^3}\,\mathrm dS'.
 $$
 
-Den signerade ringströmmen är
+Använd $r$ för källringens radie och $z$ för fältpunktens höjd. Med positiv rotation moturs sedd från $+z$ är
 
 $$
-\mathrm dI=\frac{\omega\,\mathrm dq}{2\pi}
-=\rho_s\omega r\,\mathrm dr.
+\begin{aligned}
+\overline J_s&=\rho_s\omega r\,\hat\phi,&
+\mathrm dS'&=r\,\mathrm dr\,\mathrm d\phi,\\
+\overline r'&=r\hat R(\phi),&
+\overline r-\overline r'&=z\hat z-r\hat R(\phi),\\
+|\overline r-\overline r'|&=\sqrt{r^2+z^2},&
+0\leq r&\leq a,\quad 0\leq\phi\leq2\pi.
+\end{aligned}
 $$
 
-För negativ laddning går strömmen motsatt rörelsen.""",
-            r"""Varje ring ger
+Här betecknar $\overline r=z\hat z$ fältpunkten. Produkten $\rho_s\omega$ bestämmer strömmens tecken; negativ laddning ger ström motsatt rörelsen.""",
+            r"""Korsprodukten ger $z\hat R(\phi)+r\hat z$ som riktningsfaktor. Sätt in alla delar innan du förenklar:
 
 $$
-\mathrm dB_z=\frac{\mu_0\,\mathrm dI\,r^2}{2(r^2+z^2)^{3/2}}.
+\overline B(0,0,z)=\frac{\mu_0\rho_s\omega}{4\pi}
+\int_0^a\int_0^{2\pi}
+\frac{r^2[z\hat R(\phi)+r\hat z]}{(r^2+z^2)^{3/2}}
+\,\mathrm d\phi\,\mathrm dr.
 $$
 
-Summera genom att integrera r från 0 till a, utan att ersätta hela skivan med en enda kantström.""",
-            r"""Integrera $\frac{r^3}{(r^2+z^2)^{3/2}}$, exempelvis med $u=\sqrt{r^2+z^2}$. Den undre gränsen blir $|z|$. Det slutliga axelfältet ska därför gälla på båda sidor om skivan.""",
+Integrera först över $\phi$. $\hat R(\phi)=\cos\phi\,\hat x+\sin\phi\,\hat y$ ändrar riktning och dess integral över ett varv är noll. Den axiella termen ger faktorn $2\pi$.
+
+Detta är samma sak som att summera ringfältet från 6.8(b) med ringströmmen $\mathrm dI=\rho_s\omega r\,\mathrm dr$. Symbolen $\mathrm dI$ beskriver här en tunn rings ström.""",
+            r"""Efter vinkelintegrationen återstår
+
+$$
+B_z(z)=\frac{\mu_0\rho_s\omega}{2}
+\int_0^a\frac{r^3}{(r^2+z^2)^{3/2}}\,\mathrm dr.
+$$
+
+För $z\ne0$, använd exempelvis $u=\sqrt{r^2+z^2}$. Den undre gränsen är $|z|$ och den övre $\sqrt{a^2+z^2}$. Integranden blir $1-z^2/u^2$, så en primitiv funktion är $u+z^2/u$.
+
+Vid $z=0$ förenklar du integranden för $r>0$ före integrationen, eller tar det kontinuerliga gränsvärdet. Ersätt inte hela skivan med en enda kantström.""",
         ),
         self_checks=(
             r"""Vid $z=0$ ska
@@ -2559,7 +2749,11 @@ Om v eller a fördubblas vid fast värde på den andra parametern fördubblas |m
         learning_goal="Se hur det lokala kraftbidraget på en strömslinga summeras till det globala momentet m×B.",
         concepts=("Lorentzkraft på ledare", "kraftmoment", "magnetiskt moment"),
         start_here='Skriv dF=I dℓ×B och T=∮r×dF. Identifiera linjeelement, hävarm och det givna fältet innan korsprodukterna beräknas. Beräkna först kraften på ett litet strömelement och sedan dess moment kring centrum. Håll isär dℓ, kraften dF och hävarmen r; de är tre olika vektorer.',
-        hint_titles=('Parametrisera kraften', 'Integrera kraftmomentet', 'Kontrollera med dipolmomentet'),
+        hint_titles=(
+            r"""Del (a) · Kraften på linjeelementet""",
+            r"""Del (a) · Integrera kraftmomentet""",
+            r"""Del (b–c) · Dipolmoment och vridningsriktning""",
+        ),
         hints=(
             r"""Parametrisera
 
@@ -2593,13 +2787,15 @@ $$
 $$
 
 Integrera över ett helt varv: x-bidraget tar ut sig.""",
-            r"""Kontrollera del (b) med $\overline m=I\pi a^2\hat z$ och
+            r"""I (b) börjar du från dipolmetodens allmänna samband:
 
 $$
-\overline T=\overline m\times\overline B.
+\overline m=IA\hat n,\qquad \overline T=\overline m\times\overline B.
 $$
 
-I del (c) ger positivt moment kring y en vridning av m från +z mot +x, alltså mot B.""",
+Identifiera $A=\pi a^2$ och $\hat n=\hat z$ för den givna positiva strömriktningen. Beräkna korsprodukten med $\overline B=B\hat x$ och jämför med integralresultatet i (a).
+
+I (c) tolkar du riktningen: positivt moment kring $y$ vrider $\overline m$ från $+z$ mot $+x$, alltså mot fältet.""",
         ),
         self_checks=(
             r"""Nettokraften
@@ -2678,7 +2874,15 @@ och därefter $T_{2y}=mB_{1x}$. Använd sedan $|T_{2y}|$ för det efterfrågade 
         start_here='Skriv relativfelet δ=|B_dip−B_exakt|/|B_exakt| och kravet δ<0,01. Identifiera samma observationspunkt och samma ström och radie i båda fältuttrycken. Jämför exakt axelfält och dipolfält vid samma punkt och för samma slingmoment m=Iπa². Definiera relativfelet med det exakta fältets belopp i nämnaren.',
         hint_titles=('Två fält vid samma punkt', 'Bilda en dimensionslös kvot', 'Lös felvillkoret'),
         hints=(
-            r"""För $z\neq0$, jämför fältbeloppen:
+            r"""Det exakta fältet fås från Biot–Savarts ringintegral i 6.8(b):
+
+$$
+B_{z,\mathrm{exakt}}=
+\frac{\mu_0I}{4\pi}
+\int_0^{2\pi}\frac{a^2}{(a^2+z^2)^{3/2}}\,\mathrm d\phi.
+$$
+
+Tvärkomponenterna tar ut varandra över ett helt varv. För $z\neq0$ och positiv ström blir de två fältbeloppen:
 
 $$
 B_{\mathrm{exakt}}=\frac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}},
@@ -2797,7 +3001,19 @@ till $8{,}9\times10^3\,\mathrm{kg/m^3}$ innan du löser ut och beräknar B.""",
         start_here='Skriv Φ=∫_S B·n dS och B=μ₀I φ̂/(2πR) för den oändliga ledaren. Identifiera avståndet till ledaraxeln, fältets riktning och slingans normal innan flödet integreras. Välj slingans normal till +z och beräkna ledarens fält i punkten (x,y,c). Fältet cirkulerar runt x-axeln och är inte vinkelrätt mot hela slingytan.',
         hint_titles=('Ledarfältets riktning', 'Projicera på ytans normal', 'Integrera över rektangeln'),
         hints=(
-            r"""Avståndet till ledaren är $R=\sqrt{y^2+c^2}$. För ström i +x ger högerhandsregeln
+            r"""Bestäm först ledarfältet med Biot–Savart. För ström i $+x$, källpunkt $(x',0,0)$ och fältpunkt $(x,y,c)$ är
+
+$$
+\begin{aligned}
+\mathrm d\overline\ell'&=\mathrm dx'\hat x,\\
+\overline r-\overline r'&=(x-x',y,c),\\
+\overline B(x,y,c)&=\frac{\mu_0I}{4\pi}
+\int_{-\infty}^{\infty}
+\frac{-c\hat y+y\hat z}{[(x-x')^2+y^2+c^2]^{3/2}}\,\mathrm dx'.
+\end{aligned}
+$$
+
+Återanvänd långledarintegralen från 6.1(a), med vinkelrätt avstånd $R=\sqrt{y^2+c^2}$. Då får du
 
 $$
 \overline B=\frac{\mu_0I}{2\pi(y^2+c^2)}
@@ -2810,7 +3026,16 @@ $$
 $$
 
 så bara $B_z$ bidrar. Vid närmaste kanten $y=0$ är $B_z=0$ trots att hela magnetfältet där är ändligt.""",
-            r"""$B_z$ är oberoende av x. X-integralen ger a, och y-integralen från 0 till b innehåller $\frac y{y^2+c^2}$, vars primitiva funktion är en halv logaritm.""",
+            r"""Sätt in normalkomponenten i flödesintegralen:
+
+$$
+\begin{aligned}
+\Phi&=\int_0^b\int_0^a B_z(y,c)\,\mathrm dx\,\mathrm dy\\
+&=\frac{\mu_0Ia}{2\pi}\int_0^b\frac{y}{y^2+c^2}\,\mathrm dy.
+\end{aligned}
+$$
+
+$B_z$ är oberoende av $x$, så den inre integralen ger $a$. Den återstående primitiva funktionen är en halv logaritm. Använd båda gränserna så att logaritmens argument blir dimensionslöst.""",
         ),
         self_checks=(
             r"""Flödet ska vara proportionellt mot I och a och byta tecken när strömmen eller vald ytnormal vänds. Vid $b\to0$ försvinner flödet.""",
@@ -2843,7 +3068,14 @@ Logaritmens slutliga argument måste vara dimensionslöst; använd kvoten av vä
         start_here='Skriv ∮H·dl=NI och ∮B·n dS=0. Identifiera magnetlängd, gaplängd, gemensam area och materialets tabellerade H(B); summera de två delarnas cirkulation. Börja med flödeskontinuitet och Ampères lag. Utan läckage och med samma tvärsnitt är B samma i magnet och gap, men H är olika. Kursoriginalets fullständiga B–H-tabell och spolström i del (b) finns nu i uppgiftstexten.',
         hint_titles=('Materialkurvan och gapfältet', 'Arbetspunkt utan spole', 'Arbetspunkt med spole'),
         hints=(
-            r"""I luftgapet gäller
+            r"""Börja med Ampères lag längs en sluten medellinje genom magnet och gap:
+
+$$
+\oint_C\overline H\cdot\mathrm d\overline\ell
+=H_m\ell_m+H_gd=NI.
+$$
+
+Utan spole är högerledet noll. Flödeskontinuitet och lika tvärsnitt ger samma $B$ i båda delarna när läckage försummas. I luftgapet gäller
 
 $$
 H_g=\frac B{\mu_0}.
@@ -2887,7 +3119,13 @@ där d är luftgapet, utan att dra av d från $\ell$.""",
         start_here='Skriv ∮H·dl=NI, flödeskontinuitet och den givna materiallagen B=aH/(b+H). Identifiera järnets och gapets längder samt materiallagens giltiga gren. Använd ett gemensamt B i järn och gap eftersom tvärsnittet är samma och läckage försummas. Invertera den givna materiallagen innan Ampères lag ställs upp.',
         hint_titles=('Invertera materiallagen', 'Summera cirkulationen', 'Pröva den fysikaliska roten'),
         hints=(
-            r"""Från $B=\frac{aH}{b+H}$ fås
+            r"""Börja med cirkulationsintegralen runt järn och luftgap:
+
+$$
+\oint_C\overline H\cdot\mathrm d\overline\ell=NI.
+$$
+
+Längs järnet behövs materialets $H(B)$, medan gapet har $H_g=B/\mu_0$. Från $B=\frac{aH}{b+H}$ fås
 
 $$
 H=\frac{bB}{a-B}.
@@ -2924,7 +3162,20 @@ I kontrollerna heter materialkonstanterna $B_{\mathrm{sat}}$ och $H_0$ för att 
         start_here='Skriv ∮H·dl=NI, Φ_in=ΣΦ_ut vid en förgrening och ℜ=ℓ/(μS) för varje homogen del. Identifiera delarnas längder, areor och vilka flöden som är gemensamma. Rita vänster ringhalva som en seriedel med spolen. Mellan ringens två förgreningspunkter ligger bryggan och höger ringhalva parallellt.',
         hint_titles=('Beräkna delarnas reluktanser', 'Fördela flödet', 'Lös för bryggan'),
         hints=(
-            r"""Varje ringhalva har längd $\pi D/2$ och area $S_{\mathrm{ring}}$. Bryggan har längd D och area $S_{\mathrm{brygga}}$. Beräkna reluktansen för varje del:
+            r"""Börja med Ampères lag för en sluten väg genom spolen och en returgren:
+
+$$
+\oint_C\overline H\cdot\mathrm d\overline\ell=NI.
+$$
+
+I en homogen del med konstant tvärsnitt förenklas delintegralen till
+
+$$
+\int_{\mathrm{del}}\overline H\cdot\mathrm d\overline\ell
+=\frac{\ell}{\mu_0\mu_rS}\Phi=\mathcal R\Phi.
+$$
+
+Varje ringhalva har längd $\pi D/2$ och area $S_{\mathrm{ring}}$. Bryggan har längd D och area $S_{\mathrm{brygga}}$. Beräkna reluktansen för varje del:
 
 $$
 \mathcal R=\frac{\ell}{\mu_0\mu_rS}.
@@ -2978,11 +3229,29 @@ $$""",
         start_here='Skriv ∮H·dl=I_fri,in, B=μ₀(H+M) och M=(μr−1)H i materialet. Identifiera cylindersymmetrin och den fria ström som omsluts i varje radialområde. Bestäm H från den fria strömmen innan du räknar B och M. Strömmen antas likformigt fördelad i rörmaterialets area π(b²−a²), inte i hela cirkelskivan.',
         hint_titles=('Innesluten fri ström', 'Cirkulation längs en cirkel', 'Från H till B och M'),
         hints=(
-            r"""Dela upp rummet i $R<a$, $a<R<b$ och $R>b$. Den omslutna fria strömmen är respektive 0, $\frac{I(R^2-a^2)}{b^2-a^2}$ och I.""",
+            r"""Börja med Ampères integralform för $\overline H$:
+
+$$
+\oint_C\overline H\cdot\mathrm d\overline\ell
+=I_{\mathrm{fri,in}},
+\qquad
+I_{\mathrm{fri,in}}=\int_S\overline J\cdot\mathrm d\overline S.
+$$
+
+Den fria strömtätheten är $J_z=I/[\pi(b^2-a^2)]$ i rörmaterialet. För $a<R<b$ blir
+
+$$
+I_{\mathrm{fri,in}}(R)=\int_a^R J_z\,2\pi R'\,\mathrm dR'
+=\frac{I(R^2-a^2)}{b^2-a^2}.
+$$
+
+För $R<a$ omsluts ingen ström; för $R>b$ omsluts hela $I$. Här är $R'$ integrationsvariabeln och $R$ den valda cirkelns radie.""",
             r"""En cirkulär Ampereslinga ger
 
 $$
-2\pi R H_\phi=I_{\mathrm{fri,innesluten}}.
+\oint_C\overline H\cdot\mathrm d\overline\ell
+=\int_0^{2\pi}H_\phi(R)R\,\mathrm d\phi
+=2\pi R H_\phi(R)=I_{\mathrm{fri,in}}(R).
 $$
 
 Högerhandsregeln kring +z ger positiv $\phi$-riktning för $I>0$.""",
@@ -3078,7 +3347,14 @@ $$
 \mathrm dI=M\,\mathrm dz^{\prime}.
 $$
 
-Integrera dess axelfält över $0<z^{\prime}<h$ med avståndet $z-z^{\prime}$ till observationspunkten.""",
+Använd Biot–Savarts ringfält från 6.8(b). Dess vinkelintegral är redan utförd. Summan över alla mantelremsor blir
+
+$$
+B_z(z)=\frac{\mu_0M}{2}
+\int_0^h\frac{a^2\,\mathrm dz'}{[a^2+(z-z')^2]^{3/2}}.
+$$
+
+Här är $z'$ källringens höjd och $z$ hålls fast. Välj exempelvis $u=z-z'$ och följ minustecknet när gränserna byts. $\mathrm dI$ är en remsas ström; uppgiften kräver ingen derivata av fältet.""",
             r"""Använd
 
 $$
@@ -3114,7 +3390,14 @@ Efter integrationen bestäms H med den lokala magnetiseringen, som är noll utan
         start_here=r"""Utgå från Ampères lag $\oint_C\overline H\cdot\mathrm d\overline\ell=I_{\mathrm{fri,in}}$ och $\overline M=(\mu_r-1)\overline H$. Beräkna sedan bunden ström genom en tvärsnittsskiva med $I_{m,S}=\oint_C\overline M\cdot\mathrm d\overline\ell$. På materialets mantel används $\overline J_{sm}=\overline M\times\hat n$. Håll isär volymström och ytström.""",
         hint_titles=('Magnetiseringen inne i ledaren', 'Volymström och ytström', 'Jämför de integrerade strömmarna'),
         hints=(
-            r"""För $R<a$ är
+            r"""För en cirkel med $R<a$ ger Ampères integralform
+
+$$
+\oint_C\overline H\cdot\mathrm d\overline\ell
+=\int_0^R\frac{I}{\pi a^2}\,2\pi R'\,\mathrm dR'.
+$$
+
+Cylindersymmetrin gör vänsterledet till $2\pi R H_\phi(R)$. Därmed är
 
 $$
 \begin{aligned}
@@ -3182,7 +3465,16 @@ Strömmen per skivarea är konstant. Därför är $J_{m,z}=I_{m,S}(R)/(\pi R^2)$
         start_here='Skriv M=Φ₂/I₁ och Φ₂=∫_S₂ B₁·n₂ dS. Identifiera bidragen från båda raka ledarna, mottagarytans normal och dess varierande bredd. Välj båda slingornas orientering innan du bestämmer tecknet på M. Välj koordinater så att de raka ledarna ligger längs x vid y=0 och y=d, med ström i +x respektive −x; mellan dem pekar B i +z.',
         hint_titles=('Ledarnas sammanlagda fält', 'Remsans varierande bredd', 'Från flöde till induktans'),
         hints=(
-            r"""Välj ledarna längs x vid $y=0$ och $y=d$, med ström i +x respektive −x. Välj slingnormal +z och låt $u=y$ vara avståndet från den nedre ledaren. Mellan ledarna adderas fälten:
+            r"""Välj ledarna längs x vid $y=0$ och $y=d$, med ström i +x respektive −x. Välj slingnormal +z och låt $u=y$ vara avståndet från den nedre ledaren. Biot–Savart för den nedre ledaren, med källpunkt $(x',0,0)$ och fältpunkt $(x,u,0)$, ger
+
+$$
+B_{z,1}(u)=\frac{\mu_0I}{4\pi}
+\int_{-\infty}^{\infty}
+\frac{u\,\mathrm dx'}{[(x-x')^2+u^2]^{3/2}}
+=\frac{\mu_0I}{2\pi u}.
+$$
+
+Använd samma långledarintegral för returledaren, med avståndet $d-u$ och dess omvända strömriktning. Mellan ledarna adderas fälten:
 
 $$
 B_z=\frac{\mu_0 I}{2\pi}
@@ -3199,7 +3491,18 @@ w(u)=
 2(d-u),&d/2<u<d.
 \end{cases}
 $$""",
-            r"""Integrera $B_z$ gånger remsans area, använd spegelsymmetri kring $u=d/2$ och dividera flödet med I. Behåll båda ledarnas bidrag även när du utnyttjar symmetrin.""",
+            r"""Skriv flödet genom hela den kvadratiska ytan:
+
+$$
+\begin{aligned}
+\Phi&=\int_0^d B_z(u)w(u)\,\mathrm du\\
+&=2\int_0^{d/2}\frac{\mu_0I}{2\pi}
+\left(\frac1u+\frac1{d-u}\right)2u\,\mathrm du,\\
+M&=\frac{\Phi}{I}.
+\end{aligned}
+$$
+
+Den andra raden använder spegelsymmetri kring $u=d/2$. Behåll båda ledarnas bidrag och förenkla produkten innan ändpunkten behandlas.""",
         ),
         self_checks=(
             r"""M ska vara proportionell mot $\mu_0d$ och ha enheten henry. Om alla längder fördubblas fördubblas M.""",
@@ -3221,28 +3524,61 @@ Förenkla produkten innan ändpunkten $u=0$ behandlas.""",
         learning_goal="Se reciprociteten i ömsesidig induktans genom två olika approximativa flödesberäkningar.",
         concepts=("ömsesidig induktans", "dipolapproximation", "reciprocitet"),
         start_here='Skriv M=Φ_mottagare/I_källa och Φ=∫B·n dS. Identifiera vilken slinga som är källa i varje del och var de givna småparameterantagandena får användas. Uppgiften antar a≪b och a≪d. Använd två olika källslingor i del (a) och (b), men håll mottagarens normal och strömriktning konsekventa så att M kan jämföras.',
-        hint_titles=('Den lilla slingan som källa', 'Integrera över den stora skivan', 'Byt källa och mottagare'),
+        hint_titles=(
+            r"""Del (a) · Dipolfältet från den lilla slingan""",
+            r"""Del (a) · Integrera över den stora skivan""",
+            r"""Del (b) · Bestäm den stora slingans fält""",
+            r"""Del (b) · Flöde genom den lilla slingan""",
+        ),
         hints=(
-            r"""I del (a) ersätts den lilla slingan med
+            r"""I (a) börjar du med flödesintegralen i startlagen och identifierar den lilla slingan som källa. Dess dipolmoment är $\overline m=I_{\mathrm{liten}}\pi a^2\hat z$. Använd det allmänna dipolfältet:
 
 $$
-m=I_{\mathrm{liten}}\pi a^2.
+\overline B(\overline r)=\frac{\mu_0}{4\pi r^3}
+\left[3(\overline m\cdot\hat r)\hat r-\overline m\right].
 $$
 
-På den stora slingans skiva, på axialavstånd d, behövs
+På den stora skivan är $\overline r=R\hat R+d\hat z$ och $r=\sqrt{R^2+d^2}$. Projektera på skivans normal $\hat z$. Det ger
 
 $$
-B_z(R)=\frac{\mu_0m(2d^2-R^2)}
-{4\pi(R^2+d^2)^{5/2}}.
+B_z(R)=\frac{\mu_0m(2d^2-R^2)}{4\pi(R^2+d^2)^{5/2}}.
 $$""",
-            r"""Integrera flödesbidraget
+            r"""Skriv flödesintegralen över hela mottagarskivan:
 
 $$
-\mathrm d\Phi=B_z(R)\,2\pi R\,\mathrm dR
+\Phi_{\mathrm{stor}}=
+\int_0^b
+\frac{\mu_0m(2d^2-R^2)}{4\pi(R^2+d^2)^{5/2}}
+\,2\pi R\,\mathrm dR.
 $$
 
-från 0 till b. Använd inte bara dipolfältets axelvärde över hela den stora arean; både belopp och tecken på $B_z$ kan variera.""",
-            r"""I del (b) är den stora slingans exakta axelfält nästan konstant över den lilla arean $\pi a^2$. Beräkna $\Phi_{\mathrm{liten}}\approx B_z(d)\pi a^2$ och dividera med strömmen i den stora slingan. Resultaten ska sammanfalla.""",
+Integrera exempelvis med substitutionen $u=R^2+d^2$. Använd inte bara dipolfältets axelvärde över hela den stora arean; både belopp och tecken på $B_z$ kan variera. Dividera sedan flödet med källströmmen $I_{\mathrm{liten}}$ för att få $M$.""",
+            r"""I (b) byter du källa och mottagare. Börja från Biot–Savarts integral för den stora slingan:
+
+$$
+\overline B=\frac{\mu_0I_{\mathrm{stor}}}{4\pi}
+\oint\frac{\mathrm d\overline\ell'\times(\overline r-\overline r')}{|\overline r-\overline r'|^3}.
+$$
+
+På axeln väljs $\overline r=d\hat z$, medan $\overline r'=b\hat R(\phi)$ och $\mathrm d\overline\ell'=b\,\mathrm d\phi\,\hat\phi$. Separationen är $d\hat z-b\hat R(\phi)$ och avståndet $\sqrt{b^2+d^2}$. Tvärkomponenterna tar ut varandra över ett varv, så
+
+$$
+B_z(d)=\frac{\mu_0I_{\mathrm{stor}}}{4\pi}
+\int_0^{2\pi}\frac{b^2}{(b^2+d^2)^{3/2}}\,\mathrm d\phi.
+$$
+
+Det är samma ringintegral som i 6.8(b). Utför den innan mottagarens flöde beräknas.""",
+            r"""Använd den lilla slingans normal och area i flödesintegralen:
+
+$$
+\begin{aligned}
+\Phi_{\mathrm{liten}}&=\int_{S_{\mathrm{liten}}}\overline B_{\mathrm{stor}}\cdot\mathrm d\overline S\\
+&\approx B_z(d)\pi a^2,\\
+M&=\frac{\Phi_{\mathrm{liten}}}{I_{\mathrm{stor}}}.
+\end{aligned}
+$$
+
+Här får fältet tas ut ur integralen eftersom $a\ll b$ och $a\ll d$. Detta antagande gällde inte över den stora mottagarskivan i (a). Jämför de två resultaten med samma orientering.""",
         ),
         self_checks=(
             r"""För $d\gg b$ ska M avta som $d^{-3}$. M är proportionell mot den lilla slingans area och är positiv för de samriktade normaler som appen använder.""",
@@ -3255,7 +3591,7 @@ $$
 M=\frac{\Phi_{\mathrm{stor}}}{I_{\mathrm{liten}}}
 $$
 
-och integrera det radiella dipolfältet över skivan. Del (b): skriv
+och integrera dipolfältets normalkomponent över skivan. Del (b): skriv
 
 $$
 M=\frac{\mu_0I_{\mathrm{stor}}b^2}{2(b^2+d^2)^{3/2}}\frac{\pi a^2}{I_{\mathrm{stor}}}.
@@ -3269,19 +3605,30 @@ $$""",
         start_here='Skriv ∮H·dl=N1 i1, B=μ₀μrH, Φ=∫B·n dS och emk₂=−N2 dΦ/dt. Identifiera kärnans längd och area samt den givna tidsberoende strömmen. Sekundärlindningen är öppen: den bär ingen ström men kan ha en inducerad spänning. Bestäm först kärnflödet från den givna primärströmmen, inte från ett antaget spänningsförhållande.',
         hint_titles=('Kärnfältet från primärströmmen', 'Flöde och flödeskoppling', 'Tidsderivata och tecken'),
         hints=(
-            r"""Försumma läckage och anta linjär kärna med konstant $\mu_r$. Ampères lag ger
+            r"""Försumma läckage och anta linjär kärna med konstant $\mu_r$. Ampères cirkulationslag längs kärnans medellinje ger
 
 $$
-H\ell=N_1i_1(t),\qquad B=\mu_0\mu_rH.
-$$""",
-            r"""Flödet per varv är $\Phi=BS$. Sekundärens flödeskoppling är $N_2\Phi$, vilket ger ännu en varvtalsfaktor utöver $N_1$ i fältet.""",
+\oint_C\overline H\cdot\mathrm d\overline\ell
+=H(t)\ell=N_1i_1(t),
+\qquad B(t)=\mu_0\mu_rH(t).
+$$
+
+Sekundären är öppen och bidrar därför inte med någon ström. Här behövs kärnans materiallag tillsammans med cirkulationsintegralen.""",
+            r"""Bestäm flödet genom kärnans tvärsnitt innan du använder dess tidsändring:
+
+$$
+\Phi(t)=\int_S\overline B(t)\cdot\mathrm d\overline S
+=B(t)S.
+$$
+
+Den sista likheten använder ett homogent, normalt fält över tvärsnittet. Sekundärens flödeskoppling är $N_2\Phi$, vilket ger ännu en varvtalsfaktor utöver $N_1$ i fältet.""",
             r"""Använd Faradays lag med vald positiv omloppsriktning:
 
 $$
 u_2=-N_2\frac{\mathrm d\Phi}{\mathrm dt}.
 $$
 
-När $i_1=I_0\cos(\omega t)$ ger derivatan $-\omega I_0\sin(\omega t)$, så spänningen blir positiv sinus i facits konvention.""",
+Tidsderivatan hör till Faradays lag: den tas efter flödesintegralen och behövs för att bestämma spänningen. När $i_1=I_0\cos(\omega t)$ ger derivatan $-\omega I_0\sin(\omega t)$, så spänningen blir positiv sinus i facits konvention.""",
         ),
         self_checks=(
             r"""Vid $t=0$ är ström och flöde maximala men spänningen noll eftersom flödesderivatan är noll. Vid en fjärdedels period är den positiva spänningen maximal i den valda konventionen.""",
@@ -3304,7 +3651,14 @@ och derivera $N_2\Phi$. Håll isär vinkelfrekvens $\omega$ [rad/s] och frekvens
         start_here='Skriv Φ=∫B·n dS, ε_ems=−dΦ/dt, I=ε_ems/RΩ och W=∫I²RΩ dt för konstant fart och försumbar självinduktans. Identifiera den överlappande arean som funktion av läget innan du deriverar. Följ flödet genom slingan när dess främre kant flyttas åt +x. Fältområdet är 0<x<ℓ och slingan sträcker sig från x−a till x. Uppgiftens ℓ=30 cm är större än a=10 cm.',
         hint_titles=('När ändras arean?', 'Från inducerad ström till effekt', 'Integrera arbetet över tiden'),
         hints=(
-            r"""När $\ell\geq a$ finns en inträdesfas, en fas med hela slingan inne och en utträdesfas. Endast under in- och utträde ändras överlappningsarean; då är
+            r"""Börja med flödet genom den del av slingan som befinner sig i fältområdet:
+
+$$
+\Phi(t)=\int_{S(t)}\overline B\cdot\mathrm d\overline S
+=B A_{\mathrm{överlapp}}(t).
+$$
+
+Välj normalen i fältets positiva riktning. När $\ell\geq a$ finns en inträdesfas, en fas med hela slingan inne och en utträdesfas. Endast under in- och utträde ändras överlappningsarean; då är
 
 $$
 \left|\frac{\mathrm dA}{\mathrm dt}\right|=av.
@@ -3316,8 +3670,15 @@ i=\frac{\varepsilon_{\mathrm{ems}}}{R_\Omega},
 \qquad \varepsilon_{\mathrm{ems}}=-\frac{\mathrm d\Phi}{\mathrm dt}.
 $$
 
-Lenz lag ger en bromskraft i båda övergångarna. Vid konstant hastighet är den yttre mekaniska effekten lika med $i^2R_\Omega$.""",
-            r"""Varje övergång i uppgiftens geometri varar $a/v$. Integrera effekten under båda övergångarna. Om du utforskar $\ell<a$ varar de i stället $\ell/v$; när hela fältremsan ligger inuti slingan är flödet åter konstant.""",
+Här används tidsändringen av det redan beräknade flödet; det är inte en differentialekvation för magnetfältet. Lenz lag ger en bromskraft i båda övergångarna. Vid konstant hastighet är den yttre mekaniska effekten lika med $i^2R_\Omega$.""",
+            r"""Varje övergång i uppgiftens geometri varar $a/v$. Summera arbetet med tidsintegraler:
+
+$$
+W=\int_{\mathrm{inträde}}\frac{\varepsilon_{\mathrm{ems}}^2}{R_\Omega}\,\mathrm dt
++\int_{\mathrm{utträde}}\frac{\varepsilon_{\mathrm{ems}}^2}{R_\Omega}\,\mathrm dt.
+$$
+
+Sätt in det konstanta effektbeloppet i varje övergång. Däremellan ändras inte flödet och effekten är noll. Om du utforskar $\ell<a$ varar de i stället $\ell/v$; när hela fältremsan ligger inuti slingan är flödet åter konstant.""",
         ),
         self_checks=(
             r"""Med $B=1\,\mathrm T$, $a=0{,}10\,\mathrm m$, $v=10\,\mathrm{m/s}$ och $R_\Omega=0{,}05\,\Omega$ blir arbetet 0,40 J. Effekten är aldrig negativ även om emk och ström byter tecken mellan in- och utträde.""",
@@ -3339,46 +3700,51 @@ För hela passagen blir övergångarnas sammanlagda längd $2\min(a,\ell)$.""",
         learning_goal="Visa att tidsvarierande flöde i ett medföljande system och rörelse-emk i ett fast system beskriver samma inducerade spänning.",
         concepts=("Faradays lag", "rörelse-emk", "dipolfält"),
         start_here='Skriv ε_ems=−dΦ/dt med Φ=∫B·n dS, eller ε_ems=∮(v×B)·dℓ för den rörliga slingan i det stationära fältet. Identifiera samma orientering, hastighet och fältkomponenter i båda metoderna. Välj slingnormal +z och positiv omloppsriktning moturs sedd från +z. Slingan befinner sig vid z>0 och v=dz/dt är signerad. Approximationen kräver a≪z.',
-        hint_titles=('Flödet i slingans system', 'Rörelse-emk i dipolens system', 'Jämför tecken och belopp'),
+        hint_titles=(
+            r"""Del (a) · Bestäm flödet""",
+            r"""Del (a) · Flödets tidsändring""",
+            r"""Del (b) · Identifiera rörelseintegralens delar""",
+            r"""Del (b) · Integrera och jämför""",
+        ),
         hints=(
-            r"""I del (a) är flödet genom den lilla slingan ungefär
+            r"""I (a) börjar du med
 
 $$
-\Phi\simeq\pi a^2B_z(z),\qquad
+\varepsilon_{\mathrm{ems}}=-\frac{\mathrm d\Phi}{\mathrm dt},
+\qquad \Phi=\int_S\overline B\cdot\mathrm d\overline S.
+$$
+
+Välj normal $+\hat z$ och positiv omloppsriktning enligt högerhandsregeln. Eftersom $a\ll z$ är dipolfältet ungefär konstant över slingan:
+
+$$
+\Phi(z)\approx\pi a^2B_z(z),\qquad
 B_z(z)=\frac{\mu_0m}{2\pi z^3}.
-$$
-
-Använd kedjeregeln
-
-$$
-\frac{\mathrm d\Phi}{\mathrm dt}=\frac{\mathrm d\Phi}{\mathrm dz}v.
 $$""",
-            r"""I del (b) beräknas
+            r"""Avståndet till dipolen ändras med $\mathrm dz/\mathrm dt=v$. Använd kedjeregeln på flödet du just beräknat:
 
 $$
-\varepsilon_{\mathrm{ems}}=\oint(\overline v\times\overline B)\cdot\mathrm d\overline\ell
+\varepsilon_{\mathrm{ems}}=-\frac{\mathrm d\Phi}{\mathrm dz}\,v.
 $$
 
-i dipolens stillastående system. På slingans rand behövs det lilla radiella fältet
+Behåll minustecknet från Faradays lag. För $m>0$ och $v>0$ minskar det positiva flödet, så den positiva emk:n försöker bevara det enligt Lenz lag.""",
+            r"""I (b) börjar du från rörelse-emk:n i dipolens stillastående system:
 
 $$
-B_R\simeq\frac{3\mu_0ma}{4\pi z^4}.
+\varepsilon_{\mathrm{ems}}=\oint_C(\overline v\times\overline B)\cdot\mathrm d\overline\ell.
 $$
 
-Det axiella fältet ensamt räcker inte.""",
-            r"""Eftersom
+På slingans rand är $\overline v=v\hat z$, $\mathrm d\overline\ell=a\,\mathrm d\phi\,\hat\phi$ och $\overline B=B_R\hat R+B_z\hat z$. Det axiella fältet ger ingen korsprodukt med hastigheten. Bestäm i stället dipolfältets radiella komponent vid $R=a$:
 
 $$
-\hat z\times\hat R=\hat\phi
+B_R\approx\frac{3\mu_0ma}{4\pi z^4}.
+$$""",
+            r"""Använd $\hat z\times\hat R=\hat\phi$. Med samma positiva omloppsriktning som i (a) blir
+
+$$
+\varepsilon_{\mathrm{ems}}=\int_0^{2\pi}vB_R a\,\mathrm d\phi.
 $$
 
-bidrar $vB_R$ längs hela omkretsen $2\pi a$. Jämför med
-
-$$
--\frac{\mathrm d\Phi}{\mathrm dt}.
-$$
-
-För $m>0$ och $v>0$ minskar det positiva flödet, så den positiva emk:n försöker bevara det enligt Lenz lag.""",
+Fältkomponenten $B_R$ är densamma längs randen. Utför integralen och jämför både belopp och tecken med (a). De två metoderna ger samma spänning; bidragen ska inte adderas.""",
         ),
         self_checks=(
             r"""Vid $v=0$ är emk noll. Byt tecken på antingen m eller v och emk:n byter tecken. Fördubblat z minskar beloppet med en faktor 16 i approximationen.""",

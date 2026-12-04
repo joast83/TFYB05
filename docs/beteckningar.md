@@ -71,3 +71,66 @@ förskjutningsström behövs fortfarande. Derivator för potentialer (uttrycklig
 begärda i 6.1), geometriska normaler och optimering är separata beräkningssteg;
 de innebär inte att Gauss eller Ampères lag byts till differentialform.
 Originaluppgifter och det reproducerade formelbladet behåller originaltexten.
+
+## Uppgifter som uttryckligen jämför metoder
+
+När originaluppgiften begär flera beräkningssätt får varje metod en egen,
+från början stängd startlagsruta. Rubrikerna följer uppgiftens delbokstäver,
+och ledtrådarna använder samma märkning. Varje väg börjar med den allmänna
+formeln, identifierar dess delar och genomför därefter beräkningen.
+
+Genomgången av uppgiftskatalogen ger följande uttryckliga metodjämförelser:
+
+| Uppgift | Beräkningssätt som skiljs åt |
+| --- | --- |
+| 6.1 | (a) Biot–Savart och långledargräns; (b) integral för A, sedan rotation; (c) Ampère för en oändlig ledare. |
+| 7.2 | (a) Summera elementens kraftmoment; (b) kontrollera med dipolmoment; (c) tolka samma moments riktning. |
+| 9.4 | (a) Lilla slingan som dipolkälla, stor mottagaryta; (b) stor källslinga, liten mottagaryta med ungefär konstant fält. |
+| 9.14 | (a) Flödets tidsändring; (b) rörelse-emk, med samma orientering. |
+
+Övriga uppgifter behåller en startlagsruta. Flera deluppgifter som använder
+samma metod behöver inte flera metodval: exempelvis områdesindelningen i
+2.8, materialjämförelsen i 3.18 och magnetiseringsströmmarna i 8.13.
+I 2.5 ska den begärda potentialintegralen fortfarande vara huvudvägen;
+Gauss lag ersätter inte originaluppgiftens metodkrav.
+
+Vektorpotentialmetoden i 6.1 har två obligatoriska steg: beräkna A från
+källintegralen och ta sedan rotationen. Metodernas resultat jämförs först
+för samma geometri och fältpunkt. Ampères lag kan inte användas för att
+isolera ett ändligt segments bidrag från en ospecificerad returledning.
+
+
+## Biot–Savart från kapitel 6 och framåt
+
+För ett givet stationärt strömsystem är Biot–Savarts källintegral den
+gemensamma huvudvägen: allmän lag, källpunkt och strömelement,
+separationsvektor och belopp, gränser, korsprodukt, integration.
+Skriv den fullständiga integralen i ledtrådarna innan resultatet förenklas.
+Ett uttryck för ett litet bidrag räcker inte som integraluppställning.
+
+- 6.1–6.3 och 6.8: linjeintegraler med riktade linjeelement och explicita gränser.
+- 6.5 och 6.13: ytströmsformen med $\overline J_s\,\mathrm dS'$.
+  Integrera längs deltråden respektive runt ringen först, därefter över bredd
+  respektive radie. Förklara att $\mathrm dI$ beskriver strömmen i en tunn
+  remsa/ring; det är ingen fältderivata.
+- 7.5, 7.10, 8.12, 9.2 och 9.4(b): visa hur det återanvända tråd- eller
+  ringfältet följer av Biot–Savart. Flödesuppgifter fortsätter med en separat
+  integral över mottagarytan, med dess normal och gränser.
+
+Metoden väljs fortfarande efter uppgiften. I 6.1(b) ska A först integreras
+och sedan roteras; del (c) använder uttryckligen Ampères cirkulationslag.
+I 8.1–8.5, 8.13 och 9.6 används Ampères integralform och materiallagen när
+magnetiseringen inte är given. Biot–Savart med enbart den fria strömmen
+beskriver då inte hela B-fältet. I 8.12 är magnetiseringen däremot given,
+så de identifierade bundna ytströmmarna kan sättas in i Biot–Savart.
+
+7.1–7.3 och 7.7 handlar om moment/krafter, 7.6 använder ett givet dipolfält
+och 8.6 utgår från uppmätt flöde. Dessa behöver ingen ny beräkning av
+källfältet. 9.4(a) och 9.14 behåller det dipolfält som originalet anger.
+Faradays tidsderivata i 9.6, 9.13 och 9.14 tas efter flödesintegralen.
+Förskjutningsströmmen i 10.2–10.3 kräver också flödets tidsändring; den
+ersätts inte med magnetostatisk Biot–Savart.
+
+Denna uppföljning för in metodvalen från PR #40 i main. Den tidigare PR:n
+mergades i review/integral-field-laws efter att den grenen redan hade
+mergats i main, så metodvalen hade inte nått webbversionens källgren.
