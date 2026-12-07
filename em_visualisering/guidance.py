@@ -1800,13 +1800,14 @@ $$""",
         start_here='Skriv ∮E·n dS=Q_in/ε₀ och W_e=∫ ε₀E²/2 dV. Identifiera laddningsytans area, gapets volym och det givna genomslagsfältet i plattmodellen. Följ uppgiftens modell med negativ molnbas och positiv mark som två stora plattor. Låt Q beteckna laddningsbeloppet, så att molnets signerade laddning är −Q.',
         hint_titles=('Laddningen från gapfältet', 'Omvandla de givna enheterna', 'Från energitäthet till energi'),
         hints=(
-            r"""I plattmodellen är E normalt mot ytorna och homogent i gapet. En Gaussbox från markens ledande inre till gapet ger
+            r"""Börja med Gauss lag för en sluten box med en sida inne i marken och den motsatta i gapet:
 
 $$
-EA=\frac Q{\varepsilon_0}.
+\oint_S\overline E\cdot\mathrm d\overline S
+=EA=\frac{Q}{\varepsilon_0}.
 $$
 
-Lös efter laddningsbeloppet Q med $E=E_{\max}$.""",
+Fältet är noll inne i marken och parallellt med boxens sidoytor. Bara ytan med area $A$ i gapet bidrar till flödet. Lös efter laddningsbeloppet $Q$ med $E=E_{\max}$.""",
             r"""Omvandla först $A=1\,\mathrm{km^2}$ till $10^6\,\mathrm{m^2}$ och
 
 $$
@@ -1814,13 +1815,14 @@ E_{\max}=20\,000\,\mathrm{V/cm}
 $$
 
 till $2\times10^6\,\mathrm{V/m}$. Bestäm sedan Q från fältet.""",
-            r"""Beräkna energin med
+            r"""Integrera energitätheten över gapets volym:
 
 $$
-W_e=\frac{\varepsilon_0E_{\max}^2Ah}{2}.
+W_e=\int_{\mathrm{gap}}\frac{\varepsilon_0 E^2}{2}\,\mathrm dV
+=\frac{\varepsilon_0 E_{\max}^2}{2}\,Ah.
 $$
 
-Kontrollera genom $C=\frac{\varepsilon_0A}h$, spänningsbelopp $U=E_{\max}h$ och
+Tätheten är konstant i modellen, så volymintegralen ger faktorn $Ah$. Kontrollera genom $C=\frac{\varepsilon_0A}h$, spänningsbelopp $U=E_{\max}h$ och
 
 $$
 W_e=\frac{CU^2}2=\frac{QU}2.
@@ -1928,13 +1930,14 @@ $$
 $$
 
 med normal $+\hat z$.""",
-            r"""Integrera den inducerade laddningen med ringelement
+            r"""Summera den inducerade ytladdningen över skivan i del (a):
 
 $$
-\mathrm dS=2\pi R\,\mathrm dR.
+Q_{\mathrm{ind}}=\int_S\rho_s\,\mathrm dS
+=\int_0^{R_{\max}}\rho_s(R)\,2\pi R\,\mathrm dR.
 $$
 
-från 0 till $R_{\max}$. Låt sedan $b\to\infty$ för del (b). I del (c) används enbart spegelladdningens fält vid q, med avståndet 2a.""",
+En ring med radie $R$ har omkrets $2\pi R$ och bredd $\mathrm dR$. Sätt in $\rho_s(R)$ och integrera. Låt sedan $b\to\infty$ för del (b). I del (c) används enbart spegelladdningens fält vid $q$, med avståndet $2a$.""",
         ),
         self_checks=(
             r"""När $b\to a^+$ ska den integrerade laddningen gå mot noll, eftersom skivan krymper till en punkt. När $b\to\infty$ ska den gå mot −q.""",
@@ -1949,13 +1952,7 @@ $$
 \rho_s(R)=-\frac{qa}{2\pi(R^2+a^2)^{3/2}}.
 $$
 
-Skriv
-
-$$
-Q_{\mathrm{ind}}=\int_0^{\sqrt{b^2-a^2}}\rho_s(R)\,2\pi R\,\mathrm dR
-$$
-
-och använd $u=R^2+a^2$. För kraften: använd Coulombs lag mellan q och −q på avstånd 2a, utan extra faktor 2.""",
+Sätt in tätheten i ringintegralen från ledtråd 3. Med $u=R^2+a^2$ är $\mathrm du=2R\,\mathrm dR$, och gränserna blir $a^2$ och $b^2$. För kraften: använd Coulombs lag mellan $q$ och $-q$ på avstånd $2a$, utan extra faktor 2.""",
     ),
 
     # ------------------------------------------------------------------
@@ -1968,13 +1965,14 @@ och använd $u=R^2+a^2$. För kraften: använd Coulombs lag mellan q och −q p�
         start_here='Skriv I=∫J·n dS, J=σE och ΔV=−∫E·dl. Identifiera strömmens riktning, tvärsnittsarean vid varje radie och integrationsgränserna. Välj U=V(a)−V(b) och positiv ström radiellt utåt. I stationärt tillstånd passerar samma ström varje cylindrisk yta mellan elektroderna; ändeffekter försummas.',
         hint_titles=('Arean som strömmen passerar', 'Integrera det radiella fältet', 'Lös efter strömmen'),
         hints=(
-            r"""En strömyta med radie R och längd $\ell$ har arean $2\pi R\ell$. Strömkonservering ger därför
+            r"""Välj en cylindermantel $S_R$ med radie $R$, längd $\ell$ och normal utåt. Samma stationära ström passerar varje sådan mantel:
 
 $$
-J_R=\frac I{2\pi R\ell}.
+I=\int_{S_R}\overline J\cdot\mathrm d\overline S
+=J_R(R)\,2\pi R\ell.
 $$
 
-strömtätheten är inte konstant i gapet.""",
+Symmetrin gör $J_R$ konstant på en och samma mantel. Lös ut $J_R(R)$ för att se hur den ändras mellan mantlar med olika radier.""",
             r"""Använd $E_R=\frac{J_R}{\sigma}$ och skriv
 
 $$
@@ -2012,13 +2010,13 @@ $$
 $$
 
 där $\rho$ här är resistivitet i Ω m.""",
-            r"""Uppgiften anger diametrarna a och b. Integrera från $a/2$ till $b/2$; logaritmen blir
+            r"""Radialskikten ligger i serie, så deras resistanser adderas. Uppgiften anger diametrarna $a$ och $b$. Sätt in motsvarande radier som gränser:
 
 $$
-\ln\!\left(\frac{b/2}{a/2}\right)=\ln(b/a).
+R_{\mathrm{el}}=\int_{a/2}^{b/2}\frac{\rho}{2\pi R\ell}\,\mathrm dR.
 $$
 
-Om du senare beräknar lokala fält måste du ändå använda faktiska radier.""",
+Använd konstant $\rho$ och $\ell$. Kvoten i logaritmen blir $(b/2)/(a/2)=b/a$, men de faktiska integrationsgränserna är radierna.""",
             r"""Med resistansen bestämd fås $I=\frac V{R_{\mathrm{el}}}$ och
 
 $$
@@ -2127,14 +2125,28 @@ $$
 $$
 
 så att parallellkopplingen blir enkel.""",
-            'Integrera dG från a till b och invertera först den totala konduktansen för att få resistansen. Radierna beskriver vilka banor som finns, inte strömmens riktning.',
+            r"""Alla banor har samma spänningsskillnad, så deras konduktanser adderas:
+
+$$
+G=\int_a^b\frac{\sigma h}{\pi R}\,\mathrm dR,
+\qquad R_{\mathrm{el}}=\frac1G.
+$$
+
+Integrera tvärs över ringen från $a$ till $b$ för att få med alla parallella banor. Invertera först efter summeringen.""",
             r"""Som alternativ kontroll: sätt $V(A)-V(B)=U$ och låt vinkeln öka från A till B. Då är
 
 $$
 E_\phi=\frac{U}{\pi R}.
 $$
 
-Integrera $J_\phi=\sigma E_\phi$ över en radiell snittyta med areaelement $h\,\mathrm dR$ för att få I.""",
+Välj normalen i riktning mot ökande $\phi$ på en radiell snittyta. Kontrollera konduktansen från strömflödet:
+
+$$
+I=\int_S\overline J\cdot\mathrm d\overline S
+=\int_a^b\sigma E_\phi(R)\,h\,\mathrm dR.
+$$
+
+Jämför $I/U$ med konduktansen i ledtråd 2.""",
         ),
         self_checks=(
             r"""Större $\sigma$ eller h ska minska resistansen. När $b\to a^+$ går den ledande tvärsnittsarean mot noll och resistansen mot oändligheten.""",
@@ -2755,7 +2767,14 @@ Om v eller a fördubblas vid fast värde på den andra parametern fördubblas |m
             r"""Del (b–c) · Dipolmoment och vridningsriktning""",
         ),
         hints=(
-            r"""Parametrisera
+            r"""Utgå från kraftmomentet kring centrum som en integral längs slingan $C$:
+
+$$
+\overline T=I\oint_C\overline r\times
+(\mathrm d\overline\ell\times\overline B).
+$$
+
+Parametrisera hävarmen och linjeelementet:
 
 $$
 \begin{aligned}
@@ -2771,22 +2790,16 @@ $$
 $$
 
 en kraft i z-led vars tecken beror på $\cos\phi$.""",
-            r"""Ta
-
-$$
-\mathrm d\overline T=\overline r\times\mathrm d\overline F
-$$
-
-komponentvis. Då fås
+            r"""Sätt in kraften i momentintegralen och summera komponentvis över ett varv:
 
 $$
 \begin{aligned}
-\mathrm dT_x&=-IBa^2\sin\phi\cos\phi\,\mathrm d\phi,\\
-\mathrm dT_y&=IBa^2\cos^2\phi\,\mathrm d\phi.
+T_x&=-IBa^2\int_0^{2\pi}\sin\phi\cos\phi\,\mathrm d\phi,\\
+T_y&=IBa^2\int_0^{2\pi}\cos^2\phi\,\mathrm d\phi.
 \end{aligned}
 $$
 
-Integrera över ett helt varv: x-bidraget tar ut sig.""",
+I $T_x$ finns positiva och negativa bidrag som tar ut varandra över varvet. I $T_y$ kan du använda $\cos^2\phi=(1+\cos 2\phi)/2$. Momentet har ingen $z$-komponent.""",
             r"""I (b) börjar du från dipolmetodens allmänna samband:
 
 $$
@@ -2918,13 +2931,14 @@ så ström och enheter försvinner.""",
         ),
         hint_titles=('Slut ytan', 'Fältet på bottenkalotten', 'Integrera med rätt normal'),
         hints=(
-            r"""Den slutna isvolymens utåtnormal vid botten pekar in mot jorden. Därför är
+            r"""Slut isvolymen med bottenytan mot jorden. Använd Gauss lag för magnetfältet:
 
 $$
-\Phi_{\mathrm{luft}}=-\Phi_{\mathrm{botten}}.
+\oint_{S_{\mathrm{sluten}}}\overline B\cdot\mathrm d\overline S
+=\Phi_{\mathrm{luft}}+\Phi_{\mathrm{botten}}=0.
 $$
 
-Jordens moment pekar söderut, så fältet vid sydpolen går från jorden in i isen.""",
+Luftytan består av både isens ovansida och den lodräta randen. Beräkna flödet genom botten och byt tecken för att få deras sammanlagda flöde. Isvolymens utåtnormal vid botten pekar in mot jorden.""",
             r"""Mät polvinkeln $\theta$ från sydpolen, alltså från momentets riktning. Vid 70° sydlig bredd blir $\theta_{\max}=20^\circ$. På $r=r_J$ är
 
 $$
@@ -2932,7 +2946,17 @@ B_r=\frac{\mu_0 m\cos\theta}{2\pi r_J^3}.
 $$
 
 positivt radiellt utåt.""",
-            r"""Integrera $B_r r_J^2\sin\theta\,\mathrm d\theta\,\mathrm d\phi$ över bottenkalotten med radialnormal utåt från jorden. Detta är $-\Phi_{\mathrm{botten}}$ och därmed det sökta flödet till luften.""",
+            r"""Räkna bottenkalottens flöde med normalen riktad ut från jorden. Då är normalkomponenten $B_r$ och ytelementet $r_J^2\sin\theta\,\mathrm d\theta\,\mathrm d\phi$. Denna normal är motsatt isvolymens bottennormal, så
+
+$$
+\begin{aligned}
+\Phi_{\mathrm{luft}}&=-\Phi_{\mathrm{botten}}\\
+&=\int_0^{2\pi}\int_0^{\theta_{\max}}
+B_r(r_J,\theta)\,r_J^2\sin\theta\,\mathrm d\theta\,\mathrm d\phi.
+\end{aligned}
+$$
+
+Sätt in dipolfältets radialkomponent från ledtråd 2. Den är oberoende av $\phi$.""",
         ),
         self_checks=(
             r"""Med
@@ -2948,13 +2972,14 @@ blir flödet cirka $9{,}5\times10^8\,\mathrm{Wb}$. När kalotten krymper till sy
             'Istjockleken 1000 m faller bort när bottenkalotten är fixerad: ändrad tjocklek omfördelar flödet mellan ovansida och rand men ändrar inte deras summa. Flödet genom hela den slutna isvolymen är fortfarande noll.',
         ),
         common_pitfall=r"""Att bara räkna isens ovansida och glömma randytan, eller välja fel bottennormal. Gauss lag för magnetfältet är $\oint_S\overline B\cdot\mathrm d\overline S=0$. Nettoflödet genom hela den slutna ytan är noll; flödet genom en enskild del kan vara skilt från noll.""",
-        setup_hint=r"""Skriv
+        setup_hint=r"""Sätt in $B_r$ i flödesintegralen. Vinkelintegralen i $\phi$ ger $2\pi$, så
 
 $$
-\Phi_{\mathrm{luft}}=\int_0^{2\pi}\int_0^{\theta_{\max}}\frac{\mu_0m\cos\theta}{2\pi r_J^3}\,r_J^2\sin\theta\,\mathrm d\theta\,\mathrm d\phi.
+\Phi_{\mathrm{luft}}=\frac{\mu_0m}{r_J}
+\int_0^{\theta_{\max}}\cos\theta\sin\theta\,\mathrm d\theta.
 $$
 
-Håll isvolymens inåtriktade bottennormal skild från jordens radiella normal.""",
+Använd $u=\sin\theta$. Den positiva prefaktorn följer av att du räknar med jordens utåtriktade radialnormal efter teckenbytet i Gauss lag.""",
         geometry_hint=r"""$\theta$ mäts från sydpolen och är komplementet till sydlig bredd. Höjden h är istjockleken ovanpå jordytan, inte avståndet från latitudcirkeln till polen. Skissen överdriver tjockleken för läsbarhet.""",
     ),
     "CopperWireMagneticLevitation": G(
@@ -3425,16 +3450,18 @@ $$
 $$
 
 Eftersom $\hat\phi\times\hat R=-\hat z$ är ytströmmen motsatt volymströmmen när $I(\mu_r-1)>0$.""",
-            r"""Integrera $\overline J_m$ över tvärsnittet och $\overline J_{sm}$ över mantelytans skärning med tvärsnittet:
+            r"""Volymströmmen passerar genom tvärsnittsskivan $S$ med normalen $+\hat z$. Ytströmmen passerar genom cirkeln $C_a$ där manteln skär skivan. Välj den positiva strömriktningen $+z$ för båda:
 
 $$
 \begin{aligned}
-I_{\mathrm{m,vol}}&=J_{m,z}\pi a^2,\\
-I_{\mathrm{m,yta}}&=J_{sm,z}\,2\pi a.
+I_{\mathrm{m,vol}}&=\int_S J_{m,z}\,\mathrm dS
+=J_{m,z}\pi a^2,\\
+I_{\mathrm{m,yta}}&=\oint_{C_a} J_{sm,z}\,\mathrm d\ell
+=J_{sm,z}\,2\pi a.
 \end{aligned}
 $$
 
-Addera först dessa strömmar i ampere.""",
+Här är $\mathrm d\ell$ ett skalärt längdelement på cirkeln. Jämför de signerade strömmarna i ampere, efter att tätheterna integrerats med rätt mått.""",
         ),
         self_checks=(
             r"""Volym- och ytbidragen blir ($\mu_r-1$)I respektive −($\mu_r-1$)I. Deras summa är noll, men den fria transportströmmen I finns fortfarande kvar.""",
@@ -3772,13 +3799,13 @@ och använd minustecknet i Faradays lag. Rörelsevägen: multiplicera $vB_R$ vid
     # ------------------------------------------------------------------
     "DisplacementCurrentCapacitor": G(
         problem_id="10.2",
-        setup_hint=r"""Välj normalen från den positivt laddade plattan mot den negativa. Skriv $D_n=\frac QA$ och
+        setup_hint=r"""Välj en fast normal från referensplattan mot den andra plattan. Låt $Q$ vara den signerade laddningen på referensplattan och $i$ strömmen in till den. Flödet genom den öppna ytan $S_{\mathrm{gap}}$ i gapet är
 
 $$
-i=\frac{\mathrm dQ}{\mathrm dt}
+\Phi_D=\int_{S_{\mathrm{gap}}}\overline D\cdot\mathrm d\overline S=D_n A=Q.
 $$
 
-med samma teckenkonvention. Derivera vid fast A: $J_{F,n}=\frac iA$. En konstant begynnelseladdning bidrar inte till tidsderivatan.""",
+Använd samma normal även om $Q$ byter tecken. Ta tidsderivatan av flödet vid fast area; en konstant begynnelseladdning bidrar inte. Dividera sedan förskjutningsströmmen med $A$ för att få tätheten.""",
         geometry_hint=r"""Förskjutningsströmmen går normalt genom hela plattarean. I vakuum passerar inga fria laddningar genom gapet; $\overline J_F$ beskriver det föränderliga elektriska fältet. Avståndet d påverkar spänningen men förkortas bort ur $\overline J_F$ vid given tillförd ström.""",
         learning_goal="Se varför en tidsvarierande kondensatorström motsvaras av samma förskjutningsström genom gapet.",
         concepts=("förskjutningsström", "D-fält", "laddningskontinuitet"),
@@ -3791,12 +3818,19 @@ $$
 i(t)=\frac{\mathrm dQ}{\mathrm dt}.
 $$
 
-Tecknet bestäms av den valda riktningen.""",
-            r"""Utan randeffekter är D normalt mot plattorna och homogent. En Gaussbox från metallens inre till gapet ger $D_nA=Q$. Lös efter $D_n$ med samma normal som används för strömmen.""",
+Här är $Q$ den signerade laddningen på den valda plattan och $i$ är positiv in till den. Håll sedan normalen från den plattan mot den andra fast.""",
+            r"""Lägg en sluten Gaussbox kring den valda plattans yta mot gapet. Den ena ändytan ligger inne i metallen, den andra i gapet och har area $A$:
+
+$$
+\oint_{S_{\mathrm{box}}}\overline D\cdot\mathrm d\overline S
+=Q_{\mathrm{fri,in}}=Q(t).
+$$
+
+I modellen utan randeffekter är fältet noll på ändytan inne i metallen och parallellt med sidoytorna i gapet. Bara boxens ändyta i gapet bidrar, med flödet $D_n A$. Därför är flödet genom den öppna ytan i gapet lika med $Q(t)$.""",
             r"""Förskjutningsströmmen genom den fasta plattarean är
 
 $$
-I_F=\frac{\mathrm d}{\mathrm dt}\int_S\overline D\cdot\mathrm d\overline S
+I_F=\frac{\mathrm d}{\mathrm dt}\int_{S_{\mathrm{gap}}}\overline D\cdot\mathrm d\overline S
 =\frac{\mathrm dQ}{\mathrm dt}=i(t).
 $$
 
@@ -3827,12 +3861,24 @@ Tidsändringen av D-flödet ger $4\pi r^2J_{F,r}=\mathrm dQ_{\mathrm{in}}/\mathr
         start_here=(
             r"""Börja med $\oint_S\overline B\cdot\mathrm d\overline S=0$ på en sfär. Sfärisk symmetri tillåter bara ett radiellt fält, vilket då måste vara noll. För del (b), kombinera laddningsbevarande $\oint_S\overline J\cdot\mathrm d\overline S=-\mathrm dQ_{\mathrm{in}}/\mathrm dt$ med Gauss lag $\oint_S\overline D\cdot\mathrm d\overline S=Q_{\mathrm{in}}$ på samma fasta sfär."""
         ),
-        hint_titles=('Strömmen ut ur en sluten sfär', 'D från laddningen innanför sfären', 'Jämför strömmarna i Ampère–Maxwells lag'),
+        hint_titles=(
+            'Del (a) · Pröva ett radiellt magnetfält',
+            'Del (b) · Strömmen ut ur en sluten sfär',
+            'Del (b) · D från laddningen innanför sfären',
+            'Del (b) · Jämför strömmarna i Ampère–Maxwells lag',
+        ),
         hints=(
+            r"""Använd Gauss lag för magnetfältet på en sfär $S_r$ med centrum i laddningsmolnet:
+
+$$
+\oint_{S_r}\overline B\cdot\mathrm d\overline S=0.
+$$
+
+Sfärisk symmetri tillåter högst ett radiellt fält med samma signerade komponent $B_r$ över hela sfären. Om den komponenten vore skild från noll skulle hela ytan bidra med samma tecken. Noll nettoflöde kräver därför $B_r=0$ på varje sfär.""",
             r"""För del (b), välj en fast sfär med radie $r>0$. Laddningsbevarande säger att utåtriktad ström minskar laddningen innanför:
 
 $$
-\oint_S\overline J\cdot\mathrm d\overline S
+\oint_{S_r}\overline J\cdot\mathrm d\overline S
 =-\frac{\mathrm dQ_{\mathrm{in}}(r,t)}{\mathrm dt}.
 $$
 
@@ -3843,18 +3889,27 @@ $$
 $$
 
 Bestäm $Q_{\mathrm{in}}$ genom att integrera laddningstätheten från centrum till $r$. Håll sfärens radie fast när tiden varierar.""",
-            r"""Gauss lag ger $D_r(r,t)$ från den inneslutna laddningen:
+            r"""Använd Gauss lag för $\overline D$ på samma fasta sfär $S_r$. Normalen är radiell och $D_r$ är konstant över ytan:
 
 $$
-4\pi r^2D_r=\int_0^r\rho(r^{\prime},t)\,4\pi(r^{\prime})^2\,\mathrm dr^{\prime}.
+\begin{aligned}
+\oint_{S_r}\overline D\cdot\mathrm d\overline S
+&=4\pi r^2D_r(r,t)\\
+&=Q_{\mathrm{in}}(r,t)
+=\int_0^r\rho(r',t)\,4\pi r'^2\,\mathrm dr'.
+\end{aligned}
 $$""",
-            r"""Gauss lag på samma fasta sfär ger $4\pi r^2D_r=Q_{\mathrm{in}}$. Tidsändringen av D-flödet är förskjutningsströmmen:
+            r"""Förskjutningsströmmen ut genom den fasta sfären är tidsändringen av dess D-flöde:
 
 $$
-4\pi r^2J_{F,r}=\frac{\mathrm dQ_{\mathrm{in}}}{\mathrm dt}.
+\begin{aligned}
+4\pi r^2J_{F,r}
+&=\frac{\mathrm d}{\mathrm dt}\oint_{S_r}\overline D\cdot\mathrm d\overline S\\
+&=\frac{\mathrm dQ_{\mathrm{in}}}{\mathrm dt}.
+\end{aligned}
 $$
 
-Jämför med strömmen i första steget: $J_r+J_{F,r}=0$ vid varje radie. Ampère–Maxwells lag i integralform är
+Jämför med ledningsströmmen i ledtråd 2: $J_r+J_{F,r}=0$ vid varje radie. Ampère–Maxwells lag i integralform är
 
 $$
 \oint_C\overline H\cdot\mathrm d\overline\ell
@@ -3862,7 +3917,7 @@ $$
 +\frac{\mathrm d}{\mathrm dt}\int_S\overline D\cdot\mathrm d\overline S.
 $$
 
-Här är $S$ en fast yta med rand $C$. De två högerleden tar ut varandra. Det är förenligt med $B=0$, som redan följer av sfärisk symmetri och noll B-flöde genom en sluten sfär.""",
+Här är $S$ en fast yta med rand $C$, till skillnad från den slutna sfären $S_r$ ovan. Strömtätheterna tar ut varandra i varje punkt, så deras bidrag genom $S$ tar också ut varandra. Därmed uppfyller $B=0$ från del (a) även Ampère–Maxwells lag.""",
         ),
         self_checks=(
             r"""Trots att de verkliga laddningarna rör sig kan $B=0$ vara en lösning eftersom förskjutningsströmmen exakt kompenserar den radiella ledningsströmmen i Ampère–Maxwells lag.""",
