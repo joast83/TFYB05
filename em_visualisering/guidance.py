@@ -69,7 +69,7 @@ Använd $\sin\theta\simeq\theta$ och $\tan\theta\simeq\theta$ i radianer, lös e
             r"""Ökar vinkeln när $|Q|$ ökar, och minskar den när m eller $\ell$ ökar? Kontrollera även gränsen $Q\to0$.""",
             r"""Uttrycket för $\alpha$ ska vara dimensionslöst. Sätt in värdena och kontrollera att $\alpha$ verkligen är mycket mindre än 1 radian; annars är småvinkelapproximationen inte tillförlitlig.""",
         ),
-        common_pitfall=r"""Att använda $\alpha$ som trådens vinkel mot lodlinjen i stället för $\alpha/2$.""",
+        common_pitfall=r"""Om du använder avståndet mellan kulorna som en känd konstant försvinner kopplingen mellan kraften och vinkeln. Skriv $R=2\ell\sin(\alpha/2)$ i kraftbalansen innan du gör småvinkelapproximationen. Vinkeln påverkar både kraftens storlek och hur trådspänningen projiceras.""",
         setup_hint=r"""Utgå från $\sum_i\overline F_i=0$ och
 
 $$
@@ -126,7 +126,17 @@ $$
 |\overline r-\overline r^{\prime}|=\sqrt{a^2+z^2}.
 $$
 
-Sätt först nu in dessa uttryck tillsammans med $\mathrm dQ^{\prime}$ i den allmänna fältintegralen.""",
+Sätt in separationen, avståndet och laddningselementet i fältintegralen:
+
+$$
+\overline E(0,0,z)=
+\frac{Q}{8\pi^2\varepsilon_0}
+\int_0^{2\pi}
+\frac{-a\cos\phi\,\hat x-a\sin\phi\,\hat y+z\hat z}{(a^2+z^2)^{3/2}}
+\,\mathrm d\phi.
+$$
+
+Följ var och en av de tre komponenterna när $\phi$ genomlöper varvet.""",
             r"""Enhetsvektorn som anger ringens radiella riktning i källplanet är
 
 $$
@@ -139,13 +149,7 @@ Den ändrar riktning runt ringen. Skriv därför bidragen i en fast kartesisk ba
             r'Fältet ska vara noll vid $z=0$ och $E_z$ ska byta tecken när z byter tecken. Rotationssymmetrin kring z-axeln bekräftar att tvärkomponenterna ska försvinna.',
             r"""För $|z|\gg a$ ska fältet närma sig punktladdningsfältet. För $Q>0$ ska det peka bort från ringen på båda sidor.""",
         ),
-        common_pitfall=r"""Att glömma bågfaktorn a i
-
-$$
-\mathrm dQ^{\prime}=\rho_\ell a\,\mathrm d\phi
-$$
-
-eller integrera fältets belopp i stället för dess komponenter. Symmetri kan användas för att kontrollera komponentintegralerna.""",
+        common_pitfall=r"""En radiell enhetsvektor i ringens plan vrider sig när källpunkten flyttas. Om du behandlar den som konstant kan du få ett tvärfält som överlever ett helt varv. Skriv bidragen från två diametralt motsatta bågar i samma kartesiska bas och jämför deras tvär- och z-komponenter.""",
         visualization_note=r'En axelgraf är användbar först efter härledningen, framför allt för att kontrollera $z=0$ och fjärrfältet.',
         setup_hint=r"""Starta med
 
@@ -198,7 +202,18 @@ $$
 |\overline r-\overline r^{\prime}|=\sqrt{x^2+(z^{\prime})^2}.
 $$
 
-Sätt in dessa uttryck och $\mathrm dQ^{\prime}$ i Coulombintegralen. Dela därefter upp integralen i x- och z-komponenter.""",
+Sätt in delarna i Coulombintegralen och dela upp den i komponenter:
+
+$$
+\begin{aligned}
+E_x &= \frac{\rho_\ell}{4\pi\varepsilon_0}
+\int_{-b}^{a}\frac{x\,\mathrm dz'}{(x^2+z'^2)^{3/2}},\\
+E_z &= \frac{\rho_\ell}{4\pi\varepsilon_0}
+\int_{-b}^{a}\frac{-z'\,\mathrm dz'}{(x^2+z'^2)^{3/2}}.
+\end{aligned}
+$$
+
+Här är $x$ fast. Jämför integranderna på var sin sida om $z'=0$ innan du förenklar.""",
             r"""Beräkna de två komponentintegralerna med gränserna
 
 $$
@@ -211,7 +226,7 @@ I del (b) låter du därefter $a$ och $b$ gå mot oändligheten oberoende av var
             r"""Om $a=b$ ska $E_z$ försvinna. Om $a>b$ och $\rho_\ell>0$ ska $E_z$ vara negativ vid (x,0,0), eftersom mer positiv laddning ligger på +z-sidan.""",
             r'I den oändliga gränsen ska $E_z\to0$ och $|E_x|$ avta som $1/|x|$. Fältet ska peka bort från tråden för positiv linjeladdning.',
         ),
-        common_pitfall=r"""Att använda cylindersymmetri för den ändliga tråden, eller blanda ihop observationskoordinaten x med integrationsvariabeln $z^{\prime}$.""",
+        common_pitfall=r"""En udda integrand ger noll bara när integrationsintervallet är symmetriskt kring origo. Kontrollera z-bidraget från den del av tråden som saknar en motsvarande del på andra sidan. Ta gränsen $a,b\to\infty$ först efter den ändliga integralen.""",
         setup_hint=r"""Sätt $\overline r=(x,0,0)$,
 
 $$
@@ -280,13 +295,13 @@ $$
 \hat R(\phi)=\cos\phi\,\hat x+\sin\phi\,\hat y.
 $$
 
-Integrera sedan över $\phi$. x-komponenten blir noll, men y-komponenten försvinner inte för en halvcirkelskiva. Genomför därefter radialintegralerna.""",
+Jämför källpunkterna vid $\phi$ och $\pi-\phi$ innan du integrerar över vinkeln. Vilken av $\cos\phi$ och $\sin\phi$ byter tecken mellan punkterna? Sätt sedan in laddningselementet och de återstående komponenterna i radialintegralerna.""",
         ),
         self_checks=(
             r"""För $\rho_s>0$ och $z>0$ ska $E_x=0$, $E_y<0$ och $E_z>0$. Kontrollera riktningarna mot den valda halvcirkeln.""",
             r'Långt bort ska den ledande termen vara punktladdningsfältet för $Q=\rho_s\pi a^2/2$; tvärkomponenten avtar snabbare. Punkten $z=0$ ligger på skivans kant och är inte ett vanligt reguljärt kontrollvärde.',
         ),
-        common_pitfall=r"""Fick du även $E_y=0$? Kontrollera vinkelgränserna: integralen av $\sin\phi$ från 0 till π försvinner inte. Ett helt varv skulle beskriva en annan yta.""",
+        common_pitfall=r"""Fick du noll i båda tvärriktningarna? Jämför två källelement vid vinklarna $\phi$ och $\pi-\phi$. Deras x-koordinater har motsatta tecken och deras y-koordinater har samma tecken. Använd det när du avgör vilka komponenter som tar ut varandra.""",
         setup_hint=r"""Starta med
 
 $$
@@ -348,20 +363,28 @@ $$
 =\sqrt{r^2+a^2-2ar\cos\theta}.
 $$
 
-Sätt nu in avståndet och $\mathrm dQ^{\prime}$ i originaluppgiftens potentialintegral.""",
+Sätt in avståndet och laddningselementet över hela skalet:
+
+$$
+V(r)=\frac{\rho_s a^2}{4\pi\varepsilon_0}
+\int_0^{2\pi}\int_0^\pi
+\frac{\sin\theta\,\mathrm d\theta\,\mathrm d\phi}{\sqrt{r^2+a^2-2ar\cos\theta}}.
+$$
+
+Radien $r$ hålls fast medan källvinklarna varierar.""",
             r"""Integrera först över $\phi$ och använd sedan substitutionen
 
 $$
 u=\cos\theta.
 $$
 
-Vid integrationsgränserna dyker $r+a$ och $|r-a|$ upp. Behandla därför $r<a$ och $r>a$ var för sig. Fallet $r=0$ kan kontrolleras direkt utan division med $r$.""",
+Vid integrationsgränserna dyker $r+a$ och $|r-a|$ upp. Pröva tecknet på $r-a$ i varje område. Vid $r=a$ kan du ta gränsvärdet från båda sidor för potentialen. Kontrollera $r=0$ direkt i källintegralen innan du använder ett uttryck med $r$ i nämnaren.""",
         ),
         self_checks=(
             r'V ska vara kontinuerlig vid $r=a$ och gå mot noll när $r\to\infty$.',
             r'Kontrollera med $E_r=-\mathrm dV/\mathrm dr$: inuti ska fältet vara noll och utanför ska det ha punktladdningens $1/r^2$-beroende. Derivatan får däremot ha ett språng vid den laddade ytan.',
         ),
-        common_pitfall='Att ersätta den begärda potentialintegralen med Gauss lag, att integrera över skalets volym eller att blanda ihop observationsradien r och skalradien a.',
+        common_pitfall=r"""Vid vinkelintegralens ändpunkt ger $\sqrt{(r-a)^2}$ beloppet $|r-a|$. Om du skriver $r-a$ direkt använder du det yttre fallet även inne i skalet. Pröva tecknet på $r-a$ i varje område innan du förenklar.""",
         setup_hint=r"""Sätt $\overline r=(0,0,r)$,
 
 $$
@@ -426,7 +449,7 @@ $$
 
 vid varje laddad yta. Kontrollera båda sprången.""",
         ),
-        common_pitfall=r'Fick du samma fältuttryck i alla tre områden? Skriv $Q_{\mathrm{in}}$ på nytt för varje radie. Gaussytan kan omsluta noll, en eller två laddade cylinderytor.',
+        common_pitfall=r"""Gaussytans mantelarea och de laddade cylindrarnas mantelareor har olika roller. Använd $R$ i flödet, men räkna laddningen på de verkliga ytorna vid $a$ och $b$. Laddningarna kan ta ut varandra utanför båda cylindrarna även om fältet i gapet är skilt från noll.""",
         setup_hint=r'Identifiera vänsterledet som $E_R\,2\pi RL$ och högerledet som $Q_{\mathrm{in}}/\varepsilon_0$. Gör en rad för varje radialområde och sätt in rätt $Q_{\mathrm{in}}$ innan du löser efter $E_R$; den godtyckliga längden L ska förkortas bort.',
         geometry_hint='Gaussytan är en tänkt cylinder vars radie R kan varieras. Laddningen sitter däremot på de verkliga cylindrarna vid a och b, så deras areor ska inte beräknas med R.',
     ),
@@ -540,7 +563,7 @@ Sätt in gapfältet med $q_a$ och lös sedan laddningsfördelningen.""",
             'Potentialen ska vara kontinuerlig vid a och b och närma sig noll vid oändligheten. Utanför b beror den bara på den sammanlagda laddningen.',
             'Efter förbindelsen ska laddningen vara bevarad och potentialskillnaden mellan skalen vara noll. I den sfäriskt symmetriska modellen ska resultatet också ge noll fält i gapet.',
         ),
-        common_pitfall=r"""Att bevara $Q_a$ och $Q_b$ var för sig efter sammankopplingen, eller anta att ett tomt område alltid har $E=0$. Här måste fältet i gapet följa av potentialvillkoret och geometrin.""",
+        common_pitfall=r"""När skalen är ihopkopplade har de samma potential. Det betyder att integralen av gapfältet mellan dem är noll. Använd gapfältets radiella beroende från Gauss lag för att avgöra vad det säger om den inre laddningen. Den totala laddningen på de två skalen är bevarad.""",
         setup_hint=r"""Bestäm först fältet områdesvis:
 
 $$
@@ -619,7 +642,7 @@ där s mäts från just det klotets centrum. Punkterna $x>b$ ligger utanför bå
             r'När $a\to0$ ska hålrummets bidrag försvinna. När $d\to0$ ska resultatet motsvara nettoladdningen i origo.',
             r'Långt bort, $x\gg b,d$, ska den ledande termen vara fältet från nettoladdningen $\frac{4\pi\rho(b^3-a^3)}{3}$. För $\rho>0$ ska $E_x$ vara positivt på den angivna delen av x-axeln.',
         ),
-        common_pitfall="Att använda avståndet x till båda sfärernas centrum trots att hålrummets centrum är förskjutet.",
+        common_pitfall=r"""En Gaussyta runt hela kroppen ger nettoflödet, men hålrummet bryter den sfäriska symmetrin som behövs för att läsa av fältet i en punkt. Återställ symmetrin för beräkningen genom att använda två sfäriska hjälpfördelningar och mät avståndet från var och en av deras centrum.""",
         geometry_hint=r'Markera centrum 0, hålrummets centrum −d och observationspunkten $x>b$ på samma axel. Kontrollera avstånden i din egen skiss: ett hålrum vid $+d$ skulle i stället ge avståndet $x-d$.',
         setup_hint=r"""Bestäm först varje hjälpfält ur
 
@@ -726,7 +749,7 @@ i del (b).""",
             r'$Q_{\max}$ ska växa som $a^2$, medan den maximala potentialens belopp växer som a. Kontrollera enheterna C respektive V.',
             r'Kvoten $|V(a)|/a$ ska vara $E_{\max}$ vid gränsen. Potentialen har samma tecken som Q, medan genomslagsvillkoret beror på fältets belopp.',
         ),
-        common_pitfall="Att sätta genomslagsvillkoret vid någon godtycklig punkt utanför sfären i stället för på ytan.",
+        common_pitfall=r"""Genomslagsgränsen gäller det lokala fältet precis utanför sfären. Potentialen mäts däremot från oändligheten och beror på fältet längs hela vägen. Använd radialintegralen så att ytans maximala fältvärde inte behandlas som konstant utanför sfären.""",
         geometry_hint=r'Markera $r=a$ precis på luftsidan av metallytan. Där är det yttre fältet störst; fältet inne i metallen kan inte användas för luftens genomslagsvillkor.',
         setup_hint=r"""Gauss lag ger
 
@@ -794,7 +817,7 @@ $$
 Med denna spänning ska $\rho$ och molnets totala laddning vara negativa.""",
             r"""För negativ $\rho$ ska $E_R$ peka inåt i gapet, medan kraften på en elektron pekar utåt. Q ska vara proportionell mot $\ell$, och ha enheten C.""",
         ),
-        common_pitfall=r"Att använda det laddningsfria koaxialfältet $C/R$ trots att området innehåller konstant rymdladdning.",
+        common_pitfall=r"""Villkoret $E_R(a)=0$ gäller ända intill katoden. När Gaussytans yttre radie ökar omsluts mer av elektronmolnet. Behåll därför molnets laddning i Gauss lag när katodens flödesbidrag sätts till noll.""",
         geometry_hint='R löper från katodens radie a till anodens radie b. Molnet fyller ett cylindriskt skal, så dess volym är skillnaden mellan två cylindervolymer. Modellen försummar ändeffekter.',
         setup_hint=r"""Sätt in flödet genom skalytan och dess inneslutna laddning i Gauss lag. Med $E_R(a)=0$ får du
 
@@ -878,7 +901,7 @@ vid $\overline r=0$. Potentialkärnans $1/s$ lämnar faktorn s i radialintegrale
         start_here=r'Skriv Gauss lag $\oint_S\overline{E}\cdot\mathrm d\overline{S}=\frac{Q_{\mathrm{in}}}{\varepsilon_0}$ och potentialskillnaden $\Delta V=-\int\overline E\cdot\mathrm d\overline\ell$. Identifiera plattladdningen, fältets riktning och de delar av gapet där fältet finns. Batteriet kopplas bort efter uppladdningen, så Q är därefter bevarad.',
         hint_titles=('Laddningen före frånkoppling', 'Spänningsfallet med metallplattan', 'Det alternativa försöket'),
         hints=(
-            r"""Utan kanteffekter är fältet normalt mot plattorna och homogent i luftgapet. Gauss lag och spänningsintegralen ger, för beloppen,
+            r"""Lägg en sluten Gaussbox över den positivt laddade elektrodens yta mot gapet. I plattmodellen är fältet noll på boxens ändyta inne i metallen och parallellt med sidoytorna i gapet. Den andra ändytan har area $A$ och utåtnormal längs fältet. Gauss lag och spänningsintegralen ger, för beloppen,
 
 $$
 EA=\frac{Q}{\varepsilon_0},
@@ -893,7 +916,7 @@ Kombinera ekvationerna för att bestämma $Q$.""",
             r'I del (b) ska spänningen minska med faktorn $(d_0-d_1)/d_0$; i del (c) ska den öka med faktorn $d_2/d_0$. Båda jämförs med ursprungsspänningen.',
             r'Om $d_1\to0$ återfås ursprungsspänningen. Metallplattans placering i gapet ändrar inte resultatet i idealmodellen, så länge den inte vidrör elektroderna och kanteffekter försummas.',
         ),
-        common_pitfall=r'Att hålla U konstant efter att batteriet kopplats bort, eller använda $d_2-d_1$ i del (c) trots att metallinsättning och ökat avstånd är alternativa försök.',
+        common_pitfall=r"""Efter frånkopplingen bestämmer elektrodernas bevarade laddningar luftfältet. Den neutrala metallplattan får inducerad ytladdning och har noll fält i sitt inre. Summera spänningsfallen över de två luftgapen med deras verkliga bredder.""",
         geometry_hint=r"""Rita två separata skisser: (b) två luftgap plus en metallplatta, (c) ett enda luftgap med bredd $d_2$. Inuti metallen är potentialen konstant; bara luftgap bidrar till spänningsfallet.""",
         setup_hint=r'Lös först $EA=Q/\varepsilon_0$ tillsammans med $U=Ed_0$. Använd sedan samma $E=Q/(\varepsilon_0A)$ i $U_b=E(d_0-d_1)$ och $U_c=Ed_2$. Den införda metallens spänningsfall är noll.',
     ),
@@ -920,7 +943,7 @@ $$
 E_x(x)=C+\frac{\rho_0x}{\varepsilon_0}.
 $$
 
-Boxen ligger i gapet och omsluter inte plattans ytladdning.""",
+Boxen ligger helt i gapet. Konstanta tillskott till $E_x$ tar ut varandra mellan boxens ändytor, så $C$ måste bestämmas med spänningsvillkoret.""",
             r"""Använd potentialerna $V(0)=V_0$ och $V(d)=0$:
 
 $$
@@ -940,7 +963,7 @@ $$
 
 likhet placerar nollpunkten på en yta. För $\rho_0=0$ måste fallet behandlas separat: $E_x=V_0/d$ är konstant och är noll överallt endast om $V_0=0$.""",
         ),
-        common_pitfall=r'Att blanda ihop vilken platta som ligger vid $x=0$, eller rapportera en algebraisk nollpunkt utanför gapet som en fysisk lösning mellan plattorna.',
+        common_pitfall=r"""Gaussboxen bestämmer hur $E_x$ ändras genom gapet. Ett konstant tillskott ger lika stora motriktade flödesbidrag på boxens ändytor, så Gauss lag bestämmer inte det tillskottet. Bestäm det från spänningsintegralen innan du söker ett nollställe.""",
         geometry_hint=r"""Markera 0 vid $V_0$-plattan och d vid jord. Om du i stället mäter från den jordade plattan måste du omvandla koordinaten med $x_{\mathrm{ny}}=d-x$; samma fysiska punkt får då ett annat koordinatvärde.""",
         setup_hint=r"""Sätt
 
@@ -1109,7 +1132,7 @@ Ersätt q med $-q_{\mathrm{in}}$, lös efter $q_{\mathrm{ut}}/q_{\mathrm{in}}$ o
             'Laddningarna på skalets båda sidor ska summera till Q, och den beräknade potentialen på den inre kulan ska vara noll.',
             r"""Kvoten $q_{\mathrm{ut}}/q_{\mathrm{in}}$ ska vara $2/\varepsilon_r$ för denna geometri, alltså 0,8 vid $\varepsilon_r=2{,}5$. För $Q>0$ är båda skalytorna positivt laddade och den jordade kulan negativ.""",
         ),
-        common_pitfall='Att bevara laddningen på den jordade kulan, eller använda en enda permittivitet i en potentialintegral som går genom både dielektrikum och vakuum.',
+        common_pitfall=r"""Jordningen sätter den inre kulans potential till noll. Kulan kan utbyta laddning med jord för att uppfylla det villkoret. Behåll därför kulans laddning som obekant och räkna spänningsfallen både i dielektrikumet och i vakuum.""",
         geometry_hint='Dela den radiella integrationsvägen vid 3a. Jordningen gäller kulan vid a, inte det yttre skalet. Hålet och tråden försummas enligt uppgiftens antagande om sfärisk symmetri.',
         setup_hint=r"""Identifiera $Q_{\mathrm{fri,in}}=q$ i gapet och $q_{\mathrm{ut}}$ utanför. Efter Gauss lag och potentialintegrationen blir
 
@@ -1132,13 +1155,13 @@ $$
 \oint_S\overline D\cdot\mathrm d\overline S=4\pi r^2D_r.
 $$
 
-Beräkna
+Räkna bara den del av materialet som ligger innanför Gaussytan. För $r<a$ finns ingen fri laddning där. För $r>a$ är uppställningen
 
 $$
-Q_{\mathrm{fri,in}}=\int\rho_0\,\mathrm dV:
+Q_{\mathrm{fri,in}}(r)=\int_a^{\min(r,b)}\rho_0\,4\pi s^2\,\mathrm ds.
 $$
 
-den är 0 i hålrummet, $\frac{4\pi\rho_0(r^3-a^3)}3$ i materialet och $\frac{4\pi\rho_0(b^3-a^3)}3$ utanför.""",
+Här märker $s$ ett källskal med volymen $4\pi s^2\,\mathrm ds$. Skriv övre gränsen särskilt för en Gaussyta i materialet och för en utanför.""",
             r"""Använd
 
 $$
@@ -1182,7 +1205,7 @@ $$
 
 Utanför är fältet oberoende av $\varepsilon_r$ när den fria laddningen hålls fast; för $\varepsilon_r=1$ försvinner permittivitetssprånget.""",
         ),
-        common_pitfall=r"""Att tolka $\rho_0$ som total laddningstäthet samtidigt som Gauss lag för D används, eller sätta potentialens integrationskonstant separat till noll i varje område.""",
+        common_pitfall=r"""En väg från oändligheten till en punkt i skalet går först genom vakuum. Om du bara integrerar skalets fält försvinner bidraget som ger potentialen vid $b$. Använd samma referens i alla tre områden och låt potentialen ansluta vid gränserna.""",
         geometry_hint='Rita en sfärisk Gaussyta i varje region. I skalet omsluts bara material mellan a och observationsradien r; vakuumhålet bidrar inte med laddning.',
         setup_hint=r"""Gör en tabell med område, $Q_{\mathrm{fri,in}}$ och $\varepsilon$. Sätt in varje rad i
 
@@ -1199,7 +1222,13 @@ där $\varepsilon$ är områdets absoluta permittivitet. Dela potentialintegrale
         start_here='Skriv Gauss lag ∮_S D·n dS=Q_fri,in, D_i=ε₀ε_iE_i och randvillkoret E_1t=E_2t. Identifiera hur en sfärisk Gaussyta delas mellan materialen. Uppgiften tillåter att E antas radiellt.',
         hint_titles=('Fältet vid skiljeplanet', 'Flödet genom två halvklot', 'Bestäm fälten i materialen'),
         hints=(
-            r"""Materialen fyller var sitt halvklot, inte två radiella lager. Det radiella E-fältet är tangentiellt mot skiljeplanet, så $E_{1r}=E_{2r}=E_r$ vid samma radie. D-beloppen kan däremot vara olika.""",
+            r"""Materialen fyller var sitt halvklot. För det radiella fält som uppgiften tillåter dig att anta, välj en sluten väg i ett material med två radialsträckor och två cirkelbågar. I elektrostatik gäller
+
+$$
+\oint_C\overline E\cdot\mathrm d\overline\ell=0.
+$$
+
+Bågarna är vinkelräta mot fältet, så integralerna längs radialsträckorna måste ta ut varandra. Sträckorna kan väljas mellan godtyckliga radier. Därför är det radiella fältet lika stort vid samma radie oavsett riktning inom materialet. Det radiella fältet ligger längs skiljeplanet, så kontinuiteten där ger $E_{1r}=E_{2r}=E_r$ även mellan materialen.""",
             r"""En sfärisk Gaussyta i $a<r<b$ omsluter den fria laddningen +Q. Vardera materialet täcker arean $2\pi r^2$, och D är normalt mot Gaussytan. Flödet blir
 
 $$
@@ -1279,11 +1308,7 @@ Lös A för det valda heltalet n och $C=100\,\mathrm{pF}$.""",
             'Kontrollera att n skikt klarar 50 kV men n−1 inte gör det. Ett avrundat antal får aldrig ge högre fält än genomslagsgränsen.',
             'A ska ha enheten m² och öka med total tjocklek vid given C. Uppgiften söker idealmodellens minimum, utan extra säkerhetsmarginal.',
         ),
-        common_pitfall=r"""Att använda den oavrundade minimitjockleken i areaberäkningen, eller förväxla kV/mm med V/m:
-
-$$
-1\,\mathrm{kV/mm}=10^6\,\mathrm{V/m}.
-$$""",
+        common_pitfall=r"""Efter avrundningen uppåt byggs kondensatorn med hela skikt. Räkna därför plattarean från den verkliga tjockleken $nt$. Den tjocklek som precis skulle nå genomslagsgränsen ger i allmänhet en annan kapacitans.""",
         geometry_hint='Skikten staplas i fältriktningen mellan samma två elektroder; deras tjocklekar adderas. Hela gapet antas fyllt, så inga luftskikt ska läggas in i modellen.',
         setup_hint=r"""Sätt först in tjockleken nt i
 
@@ -1353,7 +1378,7 @@ $$
 
 lika tjocka lager behöver inte ha lika spänningsfall.""",
         ),
-        common_pitfall=r"""Att förväxla kapacitans C med kapacitans per längdenhet $C/L$, eller använda det geometriska medelvärdet $\sqrt{ac}$ för två lika tjocka lager.""",
+        common_pitfall=r"""Lika tjocka radialskikt får i allmänhet olika spänningsfall. En Gaussyta omsluter samma fria linjeladdning i båda skikten, medan både radien och den lokala permittiviteten påverkar $E_R$. Skriv därför en separat potentialintegral för varje skikt.""",
         geometry_hint=r"""R mäts från cylinderaxeln. Material 1 fyller $a<R<b$ och material 2 fyller $b<R<c$. Fältet passerar materialen i följd och är normalt mot deras cylindriska gränsyta.""",
         setup_hint=r"""Gauss lag ger
 
@@ -1537,18 +1562,15 @@ $$
 $$
 
 Integrera över $0\leq R\leq a$ och $0\leq\phi\leq2\pi$ och addera skivbidragen.""",
-            r"""Vinkelintegrationen tar bort tvärkomponenterna. Radialintegralen ger följande fält utanför skivytan:
+            r"""Vinkelintegrationen tar bort tvärkomponenterna. Efter att den konstanta axiella riktningsfaktorn och laddningselementet satts in återstår
 
 $$
-E_{\mathrm{skiva},z}=
-\frac{\rho_{sp}}{2\varepsilon_0}
-\left[
-\operatorname{sgn}(z-z_0)
--\frac{z-z_0}{\sqrt{(z-z_0)^2+a^2}}
-\right].
+E_{\mathrm{skiva},z}(z)=
+\frac{\rho_{sp}}{2\varepsilon_0}\int_0^a
+\frac{(z-z_0)R\,\mathrm dR}{[R^2+(z-z_0)^2]^{3/2}}.
 $$
 
-Summera med rätt $\rho_{sp}$ och $z_0$; skriv resultatet i områdena $z<0$, $0<z<h$ och $z>h$.""",
+Använd $u=R^2+(z-z_0)^2$ så att $R\,\mathrm dR=\mathrm du/2$. Den undre gränsen ger en faktor $1/|z-z_0|$ efter integrationen. Kombinera den med $z-z_0$ i täljaren för att få tecknet på respektive sida om skivan. Summera med rätt $\rho_{sp}$ och $z_0$ i områdena $z<0$, $0<z<h$ och $z>h$.""",
             r"""Använd
 
 $$
@@ -1632,7 +1654,7 @@ Behåll tecknet på den fria ytladdningen; negativ $\rho_s$ vänder båda vektor
             'Enhetsnormalen ska ha längd 1 och vara vinkelrät mot tangenten (a,−b,0). Ingen z-komponent ska finnas.',
             r"""För $a=b$ ska normalens x- och y-komponenter vara lika. D har belopp $|\rho_s|$; vid given fri ytladdning minskar E med ökande $\varepsilon_r$.""",
         ),
-        common_pitfall='Att använda skärningsvektorn (a,b,0) som normal, glömma normaliseringen eller anta att den fria ytladdningen är noll eftersom dielektrikumets volymladdning är noll.',
+        common_pitfall=r"""Vektorn $(a,b,0)$ har i allmänhet fel riktning för normalen. Bygg först en tangent genom att ta skillnaden mellan avskärningspunkterna. Välj sedan den vinkelräta riktningen som pekar från området med origo mot dielektrikumet.""",
         geometry_hint='Punkterna (a,0) och (0,b) ligger på linjen i xy-snittet; linjen är parallell med vektorn (a,−b). Ledaren innehåller origo, vilket avgör vilken av de två normalriktningarna som ska väljas.',
         setup_hint=r"""Identifiera först normalen
 
@@ -1755,7 +1777,7 @@ $$
 \varepsilon_0E_{\mathrm{luft}}
 =\varepsilon_0\varepsilon_rE_{\mathrm{ebonit}}.
 $$""",
-            r"""När luftgapets tjocklek går mot noll blir $U\approx E_{\mathrm{ebonit}}d$. Kombinera detta med
+            r"""Låt luftgapet ha tjockleken $\delta$ under uppställningen. Spänningsbeloppet är $U=E_{\mathrm{luft}}\delta+E_{\mathrm{ebonit}}d$. Använd sambandet mellan fälten från föregående steg. När $\delta\to0$ försvinner luftgapets spänningsfall, medan luftfältet fortfarande ger trycket på blecket. Kombinera detta med
 
 $$
 p_{\mathrm{el}}=\rho_{\mathrm{Cu}}tg.
@@ -1832,13 +1854,7 @@ $$""",
             r"""De två energiberäkningarna ska stämma och ge joule. Energin är positiv även om molnets laddning är negativ; använd laddnings- och spänningsbelopp i $QU/2$.""",
             r"""Vid fast $E_{\max}$ och area är Q oberoende av h, medan U och $W_e$ växer linjärt med h. Detta är en idealiserad kondensatoruppskattning, inte en detaljerad modell av ett verkligt åskmoln.""",
         ),
-        common_pitfall=r"""Att missa faktorn 100 när V/cm omvandlas till V/m, eller använda ensamplattans
-
-$$
-E=\frac{\rho_s}{2\varepsilon_0}
-$$
-
-när båda plattornas fält bidrar.""",
+        common_pitfall=r"""Om du använder fältet från ett ensamt laddat plan får du en faktor två fel i laddningen vid det givna gapfältet. Lägg en Gaussbox över markens yta. Den ena ändytan ligger i ledaren där fältet är noll, och den andra ligger i gapet där det givna fältet verkar.""",
         geometry_hint=r"""Marken är vid $z=0$ och molnbasen vid $z=h$. Fältet pekar uppåt från markens +Q till molnets −Q, medan potentialen minskar uppåt. A är en ytas area och ska inte dubbleras.""",
         setup_hint=r"""Skriv $Q=\varepsilon_0AE_{\max}$ och
 
@@ -1858,7 +1874,13 @@ Skilj energitätheten i J/m³ från den totala energin i J; volymen i modellen �
         hint_titles=('Dela upp den aktiva längden', 'Kapacitansens ändring', 'Källans arbete och kraften'),
         hints=(
             r"""Dela upp en aktiv längd L i en fylld del x och en luftfylld del $L-x$. Delarna har samma spänning mellan samma elektroder och deras kapacitanser adderas parallellt.""",
-            r"""Kapacitansen per längd för den fyllda respektive tomma delen är
+            r"""Varje axiell del är en koaxial kondensator med ett enda material. En koaxial Gaussyta med längd $L_{\mathrm G}$ ger $D_R\,2\pi R L_{\mathrm G}=\rho_\ell L_{\mathrm G}$. Sätt in $E_R=D_R/\varepsilon$ i potentialintegralen
+
+$$
+V_0=\int_a^b E_R\,\mathrm dR
+$$
+
+och använd $\rho_\ell/V_0$ som kapacitans per längd. För den fyllda respektive tomma delen blir den
 
 $$
 \frac{2\pi\varepsilon_0\varepsilon_r}{\ln(b/a)}
@@ -1916,7 +1938,16 @@ L försvinner ur kraften; logaritmens argument $b/a$ är dimensionslöst.""",
         ),
         hint_titles=('Placera spegelladdningen', 'Bestäm integrationsradien', 'Integrera laddningen och bestäm kraften'),
         hints=(
-            r"""Placera −q vid $z=-a$. Potentialbidragen tar ut varandra på $z=0$. Fältet i det övre halvrummet är då den sökta lösningen, men fältet inne i den verkliga ledaren är noll.""",
+            r"""Placera spegelladdningen $-q$ vid $z=-a$ och skriv potentialen på luftsidan.
+
+$$
+V(R,z)=\frac{q}{4\pi\varepsilon_0}\left[
+\frac{1}{\sqrt{R^2+(z-a)^2}}-
+\frac{1}{\sqrt{R^2+(z+a)^2}}
+\right].
+$$
+
+Kontrollera $V(R,0)=0$. Beräkna $E_z=-\partial V/\partial z$ med $R$ fast och sätt först därefter $z=0^+$. Jämför tecknen på de båda bidragen till normalfältet.""",
             r"""För del (a): b mäts från kulan, inte från dess lodräta projektion på planet. Punkter i planet på avstånd högst b från kulan bildar en skiva med radie
 
 $$
@@ -1943,7 +1974,7 @@ En ring med radie $R$ har omkrets $2\pi R$ och bredd $\mathrm dR$. Sätt in $\rh
             r"""När $b\to a^+$ ska den integrerade laddningen gå mot noll, eftersom skivan krymper till en punkt. När $b\to\infty$ ska den gå mot −q.""",
             r"""Den inducerade laddningen har motsatt tecken mot q. Kraften är riktad nedåt och dess belopp är proportionellt mot $q^2/a^2$, oberoende av avståndsgränsen b.""",
         ),
-        common_pitfall='Att integrera till radien b i planet, vilket motsvarar ett annat område än uppgiften frågar efter. Förväxla inte heller kraften med energin: kraften fås direkt från bilden, men bildparets fulla Coulombenergi är inte systemets verkliga energi.',
+        common_pitfall=r"""På planet tar potentialbidragen från kulan och spegelladdningen ut varandra. Den normala derivatan kan ändå vara skild från noll. Behåll $z$ i potentialen tills du har beräknat $E_z$ och ta sedan gränsen $z\to0^+$. Det är normalfältet på luftsidan som bestämmer den inducerade laddningen.""",
         visualization_note="Här kan en geometrisk bild av verklig laddning, spegelladdning och fältlinjer vara mer pedagogisk än en generell fältkarta.",
         geometry_hint='Rita en rätvinklig triangel med höjden a, sträckan R i planet och hypotenusan b från kulan till skivans kant. Skivan ligger i planet; i ett vertikalt snitt syns den som en sträcka, inte som en cirkel runt origo.',
         setup_hint=r"""Fältets normaldel ger
@@ -1986,7 +2017,7 @@ Den radiella integralen ger $\ln(b/a)$.""",
             r"""Produkten $2\pi R\ell J_R$ ska vara samma för varje R. Vid $U>0$ pekar både E och J utåt; negativ U vänder riktningen.""",
             r"""Resistansen ska vara positiv och oberoende av U. Vid $U=0$ är strömmen noll men resistansen fortfarande ändlig. En längre cylinder ger större ledande yta och därmed större ström vid samma spänning.""",
         ),
-        common_pitfall='Att behandla strömmen som om den gick längs cylinderns längd eller använda samma tvärsnittsarea över hela radialgapet. I den resistiva vätskan kan E vara skilt från noll även när strömmen är stationär.',
+        common_pitfall=r"""Samma stationära ström passerar varje cylindermantel. Strömtätheten måste ändå ändras när mantelytan växer med $R$. Bestäm därför $J_R(R)$ från strömintegralen innan du integrerar $E_R$ för att få spänningen.""",
         geometry_hint=r"""Rita två koncentriska cirklar och en radiell strömpil från inner- till ytterledare för $U>0$. Den strömyta du använder är cylinderns mantelyta $2\pi R\ell$, inte ändytan $\pi R^2$.""",
         setup_hint=r"""Sätt
 
@@ -2035,7 +2066,7 @@ avrunda först i slutet.""",
             'Läckströmmen ska bli ungefär 0,16 mA och effekten ungefär 20 mW. P har enheten watt, inte energi i joule.',
             'Om V byter tecken byter I tecken men P är oförändrad och icke-negativ. Dubbel kabellängd ger dubbel läckström och effekt, eftersom fler strömvägar kopplas parallellt.',
         ),
-        common_pitfall=r"""Att använda kabelns längd som strömvägens längd i $\rho\ell/A$, eller dubblera/halvera bara den ena diametern i logaritmen.""",
+        common_pitfall=r"""I $\rho\ell/A$ är längden den sträcka som strömmen faktiskt går. Här korsar läckströmmen isolationen radiellt. Kabelns längd $\ell$ hör därför hemma i mantelarean, medan det tunna skiktets tjocklek $\mathrm dR$ är steget längs strömvägen.""",
         geometry_hint=r"""Rita ett tvärsnitt med innerledarradie $a/2$ och skärmens innerradie $b/2$. Radialskikten ligger i serie; olika bitar längs kabeln erbjuder däremot parallella läckvägar mellan samma två ledare.""",
         setup_hint=r"""Skriv
 
@@ -2087,7 +2118,7 @@ Q_{\mathrm{fri,in}}
 \end{aligned}
 $$
 
-Ändytorna ger inget flöde. Sätt in fältet från (a) och dividera laddningen med skalvolymen $\pi(R_2^2-R_1^2)L$. Om kvoten är densamma för alla skal är den också den lokala laddningstätheten.""",
+Ändytorna ger inget flöde. Normalen är $+\hat R$ på den yttre manteln och $-\hat R$ på den inre. Det ger minustecknet mellan mantelbidragen. Sätt in fältet från (a) och dividera laddningen med skalvolymen $\pi(R_2^2-R_1^2)L$. Om kvoten är densamma för alla skal är den också den lokala laddningstätheten.""",
         ),
         self_checks=(
             r"""Strömmen $2\pi R\ell J_R$ ska vara densamma vid varje radie. Kontrollera också att laddningen från Gauss lag är proportionell mot skalvolymen, så att den fria volymladdningstätheten är konstant.""",
@@ -2170,7 +2201,7 @@ och sedan $R_{\mathrm{el}}=1/G$. Skilj konduktans G i siemens från materialets 
         start_here='Skriv J_1n=J_2n, E_1t=E_2t, J_i=σ_iE_i och ρ_s=n·(D_2−D_1). Identifiera normalen, de givna strömkomponenterna och materialkonstanterna. Välj normalen n=+x̂ från medium 1 (x<0) till medium 2 (x>0). Dela J1=αx̂+βŷ i normal och tangentiell del innan du använder randvillkoren.',
         hint_titles=('Normal strömkomponent', 'Tangentiell fältkomponent', 'Ytladdningen från D'),
         hints=(
-            r"""Stationärt tillstånd innebär att ingen ytterligare ytladdning ansamlas:
+            r"""Lägg en tunn sluten box över gränsen med ändytor parallella med $yz$-planet. I gränsen av en tunn box bidrar bara ändytorna med normalerna $-\hat x$ och $+\hat x$ till strömflödet. Stationärt tillstånd ger noll nettoström ut ur boxen, eftersom laddningen inuti är konstant:
 
 $$
 J_{2x}=J_{1x}=\alpha.
@@ -2216,7 +2247,7 @@ $$
 
 för noll ytladdning. Om $\alpha=0$ är ytladdningen noll oavsett materialkvoterna; identiska material är ett annat enkelt kontrollfall.""",
         ),
-        common_pitfall=r"""Att kräva kontinuitet för $E_n$ eller hela J. Här är $J_n$ och $E_t$ kontinuerliga, medan språnget i $D_n$ bestämmer den fria ytladdningen.""",
+        common_pitfall=r"""Stationärt tillstånd betyder att ytladdningen slutat ändras. Den kan fortfarande vara skild från noll. Samma normalström genom båda medierna kan kräva olika normalfält enligt Ohms lag. Beräkna språnget i $D_n$ med varje mediums egna materialkonstanter.""",
         geometry_hint=r"""Gränsen är yz-planet: x är normalriktning och y är tangentriktning. En liten Gaussbox ger D-språnget över gränsen, medan en tunn rektangulär slinga ger kontinuitet för $E_y$.""",
         setup_hint=r"""Skriv
 
@@ -2336,7 +2367,7 @@ Lös efter $B_\phi$ och jämför med gränsvärdet i (a). Ampères lag gäller d
             r"""Vid $z=0$ ska de två ändpunktsbidragen vara lika. För $L\gg R,|z|$ ska resultatet närma sig $\frac{\mu_0I}{2\pi R}$; vid $I=0$ blir fältet noll.""",
             r"""Segmentets $B_\phi$ är oberoende av azimutvinkeln även när L är ändlig. Tecknet vänds om I vänds. $A_z$ kan få en divergent additiv konstant när $L\to\infty$, trots att B förblir ändligt.""",
         ),
-        common_pitfall='Att förklara Ampèreproblemet med att ett ändligt segment saknar rotationssymmetri. Segmentbidraget har sådan symmetri, men Ampères magnetostatiska lag gäller den fullständiga stationära strömkretsens fält, inte ett öppet segment isolerat.',
+        common_pitfall=r"""I (b) får du sätta $z=0$ före rotationen, men behåll $R$ som variabel tills du har tagit radialderivatan. I (c) behövs det fullständiga stationära strömsystemets fält i Ampères lag. Det ändliga segmentets bidrag är rotationssymmetriskt, men det går ändå inte att använda det ensamt i cirkulationslagen.""",
         geometry_hint=r"""R är vinkelrätt avstånd till z-axeln och z är observationspunktens höjd; $z^{\prime}$ är källkoordinat. Markera båda ändarna ±L. Hela ledarens längd är 2L.""",
         setup_hint=r"""Välj den del du arbetar med:
 
@@ -2350,7 +2381,7 @@ Lös efter $B_\phi$ och jämför med gränsvärdet i (a). Ampères lag gäller d
         problem_id="6.2",
         learning_goal="Summera magnetfält från flera räta ledarsegment och utnyttja symmetri för att eliminera tvärkomponenter.",
         concepts=("superposition", "ändlig rak ledare", "symmetri"),
-        start_here='Skriv B(r)=μ₀I/(4π)∮ dℓ′×(r−r′)/|r−r′|³. Identifiera källpunkt och riktat linjeelement för var och en av kvadratens fyra sidor innan komponenterna summeras. Välj först strömriktning uttryckligt. Appens positiva I går moturs sedd från +z och ger B_z>0, i samma teckenkonvention som det lagrade facit. Uppgiftstextens formulering medurs är inte entydigt förenlig med detta; om du menar medurs sedd från +z ska vektorsvaret få motsatt tecken.',
+        start_here='Skriv B(r)=μ₀I/(4π)∮ dℓ′×(r−r′)/|r−r′|³. Identifiera källpunkt och riktat linjeelement för var och en av kvadratens fyra sidor innan komponenterna summeras. Originalfigurens pil på nederkanten går i +x, vilket ger moturs ström sedd från +z. Det är också appens positiva strömriktning och facits teckenkonvention. Läsningen medurs sedd från +z i uppgiftstexten ger motsatt fältriktning.',
         hint_titles=('Parametrisera en sida', 'Vilka komponenter ska adderas?', 'Sätt fältpunkten i centrum'),
         hints=(
             r"""Börja med Biot–Savarts lag för hela slingan:
@@ -2361,7 +2392,7 @@ $$
 {|\overline r-\overline r'|^3}.
 $$
 
-Placera hörnen vid $(\pm a/2,\pm a/2,0)$. Medurs sedd från $+z$ är uppgiftens riktning; det tryckta facit använder motsatt tecken. För jämförelsen med facit räknar vi här moturs och vänder svarets tecken för medurs ström. Nederkanten parametriseras då som
+Placera hörnen vid $(\pm a/2,\pm a/2,0)$. Följ strömpilen i originalfiguren, som går i $+\hat x$ längs nederkanten. Det ger moturs ström sedd från $+z$ och samma tecken som facit. För att följa ordet medurs sedd från $+z$ vänder du det riktade linjeelementet och därmed fältet. Nederkanten med figurens orientering parametriseras som
 
 $$
 \begin{aligned}
@@ -2396,7 +2427,7 @@ Integrera med $z$ konstant. Du kan återanvända den primitiva funktion som togs
             r"""$B_z$ ska vara jämn i z: på båda sidor om slingan pekar axelfältet åt samma håll för en given strömriktning. Om strömmen vänds byter $B_z$ tecken.""",
             r"""Långt bort ska $B_z$ närma sig $\frac{\mu_0m_z}{2\pi|z|^3}$, där $|m_z|=|I|a^2$. Centrumfältets belopp med uppgiftens tal är cirka 3,8 µT.""",
         ),
-        common_pitfall=r"""Att multiplicera hela fältvektorn från en sida med fyra, eller förväxla sidlängden a med halva sidlängden $a/2$. Bestäm strömriktningen innan tecknet jämförs med facit.""",
+        common_pitfall=r"""När du går från en sida till nästa roterar den beräknade fältvektorn. Summera med tecken och multiplicera bara den gemensamma z-komponenten med fyra. Bestäm tecknet från den strömpil du faktiskt integrerar längs. Nederkantens pil i originalfiguren och ordet medurs i texten leder till motsatta tecken.""",
         geometry_hint='Se slingan från +z och rita en strömpil på varje sida. Höger tumme ger slingans axelfält. Positivt I i appens modell betyder moturs sedd från +z; ett negativt I vänder pilar och fält.',
         setup_hint=r"""För nederkanten med ström i $+x$ och fältpunkt $(0,0,z)$ är den fullständiga komponentintegralen
 
@@ -2640,7 +2671,7 @@ Här är $z$ fast medan $\phi$ varierar. För helcirkeln byts endast den övre g
         problem_id="6.13",
         learning_goal="Omvandla en roterande ytladdning till en kontinuerlig fördelning av cirkulära strömslingor.",
         concepts=("ytladdning", "konvektionsström", "strömslinga"),
-        start_here='Skriv Biot–Savarts lag och definitionen dI=dQ/τ för en roterande laddningsring, med τ=2π/|ω| för periodens belopp. Identifiera ringens laddningselement, radie och signerade strömriktning innan ringbidragen integreras. Dela skivan i tunna ringar. Använd signerad ytladdning ρs och låt ω vara positiv för rotation moturs sedd från +z; då följer den konventionella strömmens tecken av produkten ρsω.',
+        start_here=r"""Skriv Biot–Savarts ytströmsintegral. Välj moturs sedd från $+z$ som positiv rotations- och strömriktning. För en tunn ring med signerad laddning $\mathrm dQ$ passerar $\omega/(2\pi)$ varv per sekund i den valda riktningen. Därför är den signerade ringströmmen $\mathrm dI=\omega\,\mathrm dQ/(2\pi)$. Identifiera ringens laddning från ytladdningstätheten innan du summerar ringbidragen.""",
         hint_titles=(
             r"""Identifiera ytströmmen och geometrin""",
             r"""Integrera först runt varje ring""",
@@ -2680,7 +2711,7 @@ $$
 
 Integrera först över $\phi$. $\hat R(\phi)=\cos\phi\,\hat x+\sin\phi\,\hat y$ ändrar riktning och dess integral över ett varv är noll. Den axiella termen ger faktorn $2\pi$.
 
-Detta är samma sak som att summera ringfältet från 6.8(b) med ringströmmen $\mathrm dI=\rho_s\omega r\,\mathrm dr$. Symbolen $\mathrm dI$ beskriver här en tunn rings ström.""",
+Detta är samma sak som att summera ringfältet från 6.8(b) med ringströmmen $\mathrm dI=\rho_s\omega r\,\mathrm dr$. Ringens laddning är $\mathrm dQ=\rho_s\,2\pi r\,\mathrm dr$. Multiplicera med $\omega/(2\pi)$ för att se varför omkretsens $2\pi$ förkortas i ringströmmen.""",
             r"""Efter vinkelintegrationen återstår
 
 $$
@@ -2711,7 +2742,7 @@ $$
 
 Ett isolerat ringelement får inte användas som modell för hela skivans dipolmoment.""",
         ),
-        common_pitfall=r"""Att lägga till en extra faktor $2\pi$ i ringströmmen eller använda z i stället för $|z|$ vid den undre integrationsgränsen. Positiv rotationsriktning och positiv konventionell ström är inte samma sak för negativ laddning.""",
+        common_pitfall=r"""När du använder det färdiga ringfältet är Biot–Savarts integral längs ringens omkrets redan beräknad. Strömmen du sätter in är laddningen i hela den tunna ringen multiplicerad med det signerade antalet varv per sekund. Därefter återstår att summera i radialled.""",
         geometry_hint='r är källringens radie och z observationspunktens höjd; a är skivans ytterradie. Alla ringar har samma vinkelhastighet, men hastigheten ωr och ringarnas laddning varierar med r.',
         setup_hint=r"""Skriv
 
@@ -2752,7 +2783,7 @@ $$
 Om v eller a fördubblas vid fast värde på den andra parametern fördubblas |m|.""",
             'En positiv laddning med samma rörelse får motsatt moment. Om elektronens omloppsriktning vänds byter även m riktning.',
         ),
-        common_pitfall='Att rita m som en pil i banplanet. Dipolmomentet är vinkelrätt mot planet, och för den valda elektronrörelsen pekar det in i bilden när du ser från +z.',
+        common_pitfall=r"""Högerhandsregeln följer den konventionella strömmen. När elektronen rör sig moturs går strömmen du ska använda i dipolmomentet medurs. Välj en fast positiv slingnormal och låt elektronens laddning bestämma strömmens tecken.""",
         setup_hint=r"""Skriv $I=q/\tau$ och $m_z=I\pi a^2$. Behåll $q=-e$ tills den sista förenklingen så att minustecknet inte tappas bort.""",
         geometry_hint='Se xy-planet från +z. Rita elektronens rörelse moturs och strömmen medurs. Symbolen ⊗ i centrum betyder m längs −z, in i bilden; det är ingen radiell vektor.',
     ),
@@ -2789,7 +2820,7 @@ $$
 \mathrm d\overline F=I\,\mathrm d\overline\ell\times\overline B
 $$
 
-en kraft i z-led vars tecken beror på $\cos\phi$.""",
+en kraft i z-led vars tecken beror på $\cos\phi$. Jämför elementen vid $\phi$ och $\phi+\pi$. Både kraften och hävarmen byter tecken. Vad händer med deras korsprodukt i momentet?""",
             r"""Sätt in kraften i momentintegralen och summera komponentvis över ett varv:
 
 $$
@@ -2820,7 +2851,7 @@ $$
 ska vara noll i det homogena fältet trots att nettomomentet inte är noll. Integralen av $\cos^2\phi$ över ett varv är π.""",
             r"""Vid $\phi=\pi/2$ är dℓ parallell med B och både dF och dT är noll. Vid $I=0$ eller $B=0$ försvinner momentet; om endast ett av tecknen vänds byter T riktning.""",
         ),
-        common_pitfall='Att byta ordning på en korsprodukt eller använda samma riktning för kraft och moment. Här är kraften lokal i ±z medan det sammanlagda momentet ligger i y-led.',
+        common_pitfall=r"""Två diametralt motsatta linjeelement får motsatta krafter, men också motsatta hävarmar. Byt tecken på båda vektorerna i $\overline r\times\mathrm d\overline F$ och jämför momenten. På så sätt kan du få ett nettomoment trots att nettokraften är noll.""",
         setup_hint=r"""Gör de två korsprodukterna i ordning:
 
 $$
@@ -2870,7 +2901,7 @@ Z-komponenten är parallell med m₂ och ger inget kraftmoment.""",
             r"""Momentet försvinner vid $\theta=0^\circ$, 90° och 180°. Beloppet är störst vid 45° och 135°, men riktningen är motsatt i de två fallen.""",
             r"""Vid uppgiftens värden ska beloppet bli $1{,}5\times10^{-7}\,\mathrm{N\,m}$. Fördubbling av r minskar det med en faktor åtta; samtidig vändning av båda dipolerna ändrar inte momentet.""",
         ),
-        common_pitfall=r"""Att kalla $\sin(2\theta)$-uttrycket ett belopp för alla vinklar. Det är den signerade y-komponenten i den valda geometrin; beloppet innehåller $|\sin(2\theta)|$.""",
+        common_pitfall=r"""Parallella dipolmoment kan ändå ge ett vridmoment. Vid den andra spolen pekar dipolfältet i allmänhet snett eftersom det också beror på separationsriktningen $\hat r$. Projicera fältet vinkelrätt mot mottagarens dipolmoment innan du tar momentets belopp.""",
         setup_hint=r"""Beräkna
 
 $$
@@ -3015,7 +3046,7 @@ till $8{,}9\times10^3\,\mathrm{kg/m^3}$ innan du löser ut och beräknar B.""",
             r"""Med $g=9{,}81\,\mathrm{m/s^2}$ blir $B\approx0{,}0291\,\mathrm T$, alltså 29 mT. Vid mindre B är nettokraften nedåt och vid större B uppåt.""",
             'Fördubbling av J halverar det erforderliga B. Om bara strömmen eller bara fältet vänds blir den magnetiska kraften nedåt och kan inte balansera tyngden.',
         ),
-        common_pitfall='Att blanda kraft per längd med kraft per volym, eller glömma faktorn 10⁶ vid omvandlingen från A/mm². Kraftbalans i ett homogent fält ger ingen återställande kraft vid en höjdförskjutning.',
+        common_pitfall=r"""Jämför krafterna med samma mått. $JB$ är magnetisk kraft per volym, så tyngdbidraget i samma balans är $\rho_{\mathrm{Cu}}g$. Om du börjar med kraft per längd, använd trådens tvärsnittsarea i båda bidragen.""",
         setup_hint=r"""Du kan även skriva $I=JA$ för en bit med längd $\ell$: $F_{\mathrm{mag}}=JA\ell B$ och $F_g=\rho A\ell g$. Förkorta Aℓ först och lös därefter balansvillkoret.""",
         geometry_hint=r"""Välj x åt höger och z uppåt. Strömmen går längs +x och lyftkraften längs +z. Då måste B peka längs +y enligt $\hat x\times\hat y=\hat z$; B och $\overline J\times\overline B$ är vinkelräta.""",
     ),
@@ -3126,7 +3157,7 @@ och sök skärningen med materialkurvan.""",
             r"""Vid $I=0$ ska magnetens negativa H-bidrag balansera gapets positiva bidrag. Kontrollera residualen $H_m\ell_m+\frac{Bd}{\mu_0}-NI$, inte bara hur nära kurvorna ser ut att ligga.""",
             'Ökad förstärkande NI höjer B inom tabellens giltiga intervall. En tabelländpunkt är inte automatiskt en lösning om lastlinjen missar kurvan.',
         ),
-        common_pitfall=r"""Att använda en konstant permeabilitet för permanentmagneten eller extrapolera den tabellerade grenen utan stöd. Originalets $\ell$ är magnetens längd, medan luftgapet d tillkommer.""",
+        common_pitfall=r"""Utan spole är den totala cirkulationen av $\overline H$ noll. Gapet har ändå ett positivt $H_g$ för positivt $B$, så magnetens bidrag måste vara negativt. Använd den negativa delen av den givna materialkurvan när du söker arbetspunkten.""",
         visualization_note="Just här är en B–H-graf med lastlinje pedagogiskt relevant eftersom lösningen bokstavligen är deras skärningspunkt.",
         setup_hint=r"""Originaluppgiften definierar $\ell$ som permanentmagnetens längd, alltså $\ell_m=\ell$. Använd
 
@@ -3207,7 +3238,7 @@ $$
 $$
 
 Använd respektive längd och tvärsnittsarea.""",
-            r"""Låt $U_m$ vara den magnetiska potentialskillnaden mellan förgreningspunkterna. Då är
+            r"""Låt $U_m$ vara den magnetiska potentialskillnaden mellan förgreningspunkterna. Tänk dig den slutna vägen ned genom bryggan och tillbaka genom den andra returgrenen. Den omsluter ingen lindning, så de två grenarnas signerade bidrag till Ampères integral tar ut varandra på den vägen. Därför är potentialfallet lika stort längs båda grenarna i samma riktning mellan förgreningspunkterna. Då är
 
 $$
 \begin{aligned}
@@ -3299,7 +3330,7 @@ I hålet och utanför används vakuumrelationen.""",
             r"""H är oberoende av $\mu_r$ och kontinuerligt vid a och b eftersom ingen fri ytström införts. Vid $R=a$ är $H=0$.""",
             r"""Vid b är $H_\phi$ kontinuerligt men $B_\phi$ och $M_\phi$ kan hoppa. B är tangentiellt mot denna gränsyta, så kravet på kontinuerligt normalt B förbjuder inte hoppet.""",
         ),
-        common_pitfall=r"""Att blanda H [A/m] och B [T] på samma numeriska skala eller lägga $\mu_r$ i Ampères lag för H. Separata graflägen gör det möjligt att jämföra rätt storhet och enhet.""",
+        common_pitfall=r"""Samma fria ström ger samma $H_\phi(R)$ för koppar och järn i den här geometrin. Materialets permeabilitet kommer in när du sedan bestämmer $\overline B$ och $\overline M$. Använd den lokala materiallagen i varje område och kontrollera särskilt vad som kan hoppa vid rörets ytterradie.""",
         setup_hint=r"""Beräkna först $I_{\mathrm{fri,in}}$ från areakvoten. Använd därefter
 
 $$
@@ -3336,7 +3367,7 @@ Varje pol bidrar med kraften pS mot ankaret.""",
             'Resultatet blir cirka 256 N, avrundat 260 N i facit. En enda pol ger hälften av hela kraften.',
             r"""Kraften är attraktiv och beror på $\Phi_0^2$. Om flödets riktning vänds ändras inte kraftbeloppet; dubbelt flöde ger fyra gånger större kraft.""",
         ),
-        common_pitfall='Att dela flödet mellan de två polerna eller missa faktorn två i kraftsumman. Sambandet vid fast uppmätt flöde ska inte tolkas som att flödet förblir konstant om magnetens verkliga geometri ändras.',
+        common_pitfall=r"""Flödet passerar båda polytorna längs samma magnetkrets, så varje pol har flödesbeloppet $\Phi_0$. Fältet passerar polytorna åt motsatta håll, men det magnetiska trycket beror på $B^2$. Därför bidrar båda polerna till dragkraften på ankaret.""",
         setup_hint=r"""Skriv
 
 $$
@@ -3392,13 +3423,13 @@ $$
 \overline H=\frac{\overline B}{\mu_0}
 $$
 
-utanför. För del (c), låt a växa vid fast h och fast observationspunkt z; då fås gränsen för en oändligt utbredd skiva.""",
+utanför. För del (c), låt $a$ växa vid fast $h$ och fast observationspunkt $z$. Skriv integranden som $a^{-1}[1+((z-z')/a)^2]^{-3/2}$. Hur ändras varje ringbidrag när mantelströmmen flyttas utåt, och ändras integrationsintervallet samtidigt? Använd sedan den lokala materialrelationen för $\overline H$.""",
         ),
         self_checks=(
             r"""$B_z$ är kontinuerligt över ändytorna på axeln och symmetriskt kring $z=h/2$. $H_z$ hoppar med −M när du går in vid $z=0$ och med +M när du går ut vid $z=h$.""",
             r"""Vid $a\to\infty$ och fast h,z går $B\to0$. Inuti går $H\to-M$ och utanför $H\to0$. För en lång smal cylinder långt från ändarna är i stället $B\approx\mu_0M$ och $H\approx0$.""",
         ),
-        common_pitfall=r"""Att använda $B=\mu_0M$ utan avmagnetiserande H eller förväxla en mycket bred cylinder med en mycket lång. På idealiserade gränsytor ska H jämföras genom sina ensidiga gränsvärden.""",
+        common_pitfall=r"""Att göra magneten bredare vid fast höjd flyttar den bundna mantelströmmen längre från axeln. Att göra magneten längre vid fast radie lägger i stället till fler strömslingor. Håll reda på vilken gräns du tar i ringintegralen innan du drar slutsatsen om $\overline H$ från materialrelationen.""",
         setup_hint=r"""Skriv
 
 $$
@@ -3441,7 +3472,7 @@ I_{m,S}(R)&=\oint_C\overline M\cdot\mathrm d\overline\ell\\
 \end{aligned}
 $$
 
-Sätt in $M_\phi$ från föregående steg. Strömmen är proportionell mot $R^2$, så varje ringskikt har samma ström per tvärsnittsarea. Dividera med $\pi R^2$ för att få den konstanta $J_{m,z}$.
+Sätt in $M_\phi$ från föregående steg. Strömmen är proportionell mot $R^2$. För att se varför den lokala tätheten är konstant, ta skillnaden mellan strömmarna genom två skivor med radier $R_1$ och $R_2$. Både den skillnaden och mellanringens area är proportionella mot $R_2^2-R_1^2$. Dividera strömmen med arean för att få $J_{m,z}$.
 
 På manteln används
 
@@ -3467,7 +3498,7 @@ Här är $\mathrm d\ell$ ett skalärt längdelement på cirkeln. Jämför de sig
             r"""Volym- och ytbidragen blir ($\mu_r-1$)I respektive −($\mu_r-1$)I. Deras summa är noll, men den fria transportströmmen I finns fortfarande kvar.""",
             r"""Vid $\mu_r=1$ eller $I=0$ försvinner båda magnetiseringsströmmarna. Om I eller tecknet på $\mu_r-1$ ändras vänder båda riktningarna.""",
         ),
-        common_pitfall=r"""Att addera $\overline J_m$ [A/m²] direkt till $\overline J_{sm}$ [A/m], eller tolka noll nettomagnetiseringsström som att strömmarna och deras fält är noll överallt.""",
+        common_pitfall=r"""Volymströmtätheten ska integreras över tvärsnittsarean medan ytströmtätheten ska integreras längs mantelsnittets omkrets. Jämför de två strömmarna i ampere med samma positiva z-riktning. Det är den signerade summan av strömmarna som kan bli noll.""",
         setup_hint=r"""Sätt in magnetiseringen i cirkulationsintegralen för en cirkel inne i ledaren:
 
 $$
@@ -3509,7 +3540,7 @@ B_z=\frac{\mu_0 I}{2\pi}
 $$
 
 Returledaren ska inte subtraheras eftersom dess strömriktning redan är omvänd.""",
-            r"""Kvadratens diagonal över mellanrummet är d och sidan $d/\sqrt2$. En remsa på höjden $u$ har bredden
+            r"""Kvadratens diagonal över mellanrummet är $d$ och sidan är $d/\sqrt2$. När du går sträckan $u$ från ett hörn längs diagonalen, går varje kant lika långt åt sidan eftersom den bildar $45^\circ$ med diagonalen. Mät från det närmaste hörnet vid respektive ledare. Remsans bredd är då
 
 $$
 w(u)=
@@ -3535,7 +3566,7 @@ Den andra raden använder spegelsymmetri kring $u=d/2$. Behåll båda ledarnas b
             r"""M ska vara proportionell mot $\mu_0d$ och ha enheten henry. Om alla längder fördubblas fördubblas M.""",
             'B divergerar vid en ideal linjeledare, men kvadratens lokala bredd går samtidigt mot noll. Flödesintegralen är därför ändlig. Vänd mottagarslingans normal och tecknet på M vänds.',
         ),
-        common_pitfall='Att använda hela arean gånger centrumfältet eller anta konstant remsbredd. Kvadratens hörn tangerar ledarna geometriskt utan att slingorna ska vara elektriskt förbundna.',
+        common_pitfall=r"""Fältet växer nära de ideala trådarna samtidigt som kvadratens remsbredd krymper till noll. Undersök därför produkten $B_z(u)w(u)$ vid ändpunkterna innan du bedömer om flödet är ändligt. En konstant remsbredd tar bort just den geometriska effekten.""",
         visualization_note="En skiss som visar den lokala kvadratbredden som funktion av x gör integraluppställningen betydligt lättare att förstå.",
         setup_hint=r"""Med normal +z skriv
 
@@ -3611,7 +3642,7 @@ Här får fältet tas ut ur integralen eftersom $a\ll b$ och $a\ll d$. Detta ant
             r"""För $d\gg b$ ska M avta som $d^{-3}$. M är proportionell mot den lilla slingans area och är positiv för de samriktade normaler som appen använder.""",
             r"""Reciprocitet betyder $M_{12}=M_{21}$ för samma geometri. Den asymmetriskt skrivna approximationen får inte användas med a och b utbytta utan att kraven på vilken slinga som är liten fortfarande gäller.""",
         ),
-        common_pitfall=r"""Att förväxla reciprocitet med tillåtelse att använda en approximation utanför dess giltighetsområde. Kontrollera $a/b$ och $a/d$ före tolkningen av ett numeriskt resultat.""",
+        common_pitfall=r"""I (a) är källslingan liten medan mottagarskivan är stor. Dipolapproximationen gäller källan. Den gör inte fältet homogent på mottagarskivan, där normalkomponenten kan byta tecken. I (b) är det den lilla mottagarskivan som gör konstantfältapproximationen rimlig.""",
         setup_hint=r"""Del (a): skriv
 
 $$
@@ -3682,14 +3713,10 @@ och derivera $N_2\Phi$. Håll isär vinkelfrekvens $\omega$ [rad/s] och frekvens
 
 $$
 \Phi(t)=\int_{S(t)}\overline B\cdot\mathrm d\overline S
-=B A_{\mathrm{överlapp}}(t).
+=B A_{\text{överlapp}}(t).
 $$
 
-Välj normalen i fältets positiva riktning. När $\ell\geq a$ finns en inträdesfas, en fas med hela slingan inne och en utträdesfas. Endast under in- och utträde ändras överlappningsarean; då är
-
-$$
-\left|\frac{\mathrm dA}{\mathrm dt}\right|=av.
-$$""",
+Välj normalen i fältets riktning. Låt $x$ vara framkantens läge, så att den bakre kanten ligger vid $x-a$. Vid inträdet, $0<x<a$, är den överlappande bredden $x$. Vid utträdet, $\ell<x<\ell+a$, är bredden $\ell-(x-a)$. Multiplicera varje bredd med $a$ för att få överlappningsarean. Använd sedan $\mathrm dx/\mathrm dt=v$ för att bestämma flödets tidsändring i respektive fas. På intervallet $a<x<\ell$ är hela slingan inne och arean är konstant.""",
             r"""Om slingans självinduktans försummas blir
 
 $$
@@ -3698,20 +3725,28 @@ i=\frac{\varepsilon_{\mathrm{ems}}}{R_\Omega},
 $$
 
 Här används tidsändringen av det redan beräknade flödet; det är inte en differentialekvation för magnetfältet. Lenz lag ger en bromskraft i båda övergångarna. Vid konstant hastighet är den yttre mekaniska effekten lika med $i^2R_\Omega$.""",
-            r"""Varje övergång i uppgiftens geometri varar $a/v$. Summera arbetet med tidsintegraler:
+            r"""Utgå från
 
 $$
-W=\int_{\mathrm{inträde}}\frac{\varepsilon_{\mathrm{ems}}^2}{R_\Omega}\,\mathrm dt
-+\int_{\mathrm{utträde}}\frac{\varepsilon_{\mathrm{ems}}^2}{R_\Omega}\,\mathrm dt.
+W=\int i^2R_\Omega\,\mathrm dt.
 $$
 
-Sätt in det konstanta effektbeloppet i varje övergång. Däremellan ändras inte flödet och effekten är noll. Om du utforskar $\ell<a$ varar de i stället $\ell/v$; när hela fältremsan ligger inuti slingan är flödet åter konstant.""",
+Byt till framkantens läge som integrationsvariabel med $\mathrm dt=\mathrm dx/v$. Då blir arbetet
+
+$$
+W=\frac{1}{v R_\Omega}\left[
+\int_0^a\varepsilon_{\mathrm{ems}}(x)^2\,\mathrm dx
++\int_{\ell}^{\ell+a}\varepsilon_{\mathrm{ems}}(x)^2\,\mathrm dx
+\right].
+$$
+
+Sätt in emk:n för varje övergång från flödets tidsändring. Den konstanta överlappningen mellan de två intervallen ger noll effekt. Om du utforskar $\ell<a$ varar de i stället $\ell/v$; när hela fältremsan ligger inuti slingan är flödet åter konstant.""",
         ),
         self_checks=(
             r"""Med $B=1\,\mathrm T$, $a=0{,}10\,\mathrm m$, $v=10\,\mathrm{m/s}$ och $R_\Omega=0{,}05\,\Omega$ blir arbetet 0,40 J. Effekten är aldrig negativ även om emk och ström byter tecken mellan in- och utträde.""",
             r"""Vid $\ell\geq a$ är arbetet oberoende av $\ell$. För ett smalare fältområde minskar arbetet proportionellt mot $\ell$. Vid $B=0$ blir både effekt och arbete noll.""",
         ),
-        common_pitfall='Att räkna bromsarbete under hela förflyttningen eller använda samma strömriktning vid in- och utträde. Resultatet förutsätter konstant fart och försumbar självinduktans; magnetkraften motverkar rörelsen.',
+        common_pitfall=r"""Det finns magnetiskt flöde även när hela slingan är i fältområdet, men ett konstant flöde ger ingen emk. Spåra den del av arean som ändras. Inträde och utträde ger motsatta tecken på emk:n och båda ger positivt bidrag till arbetet genom $i^2R_\Omega$.""",
         visualization_note="En enkel animation av överlappningsarean A(t) kan vara mycket pedagogisk här, eftersom den direkt visar när dΦ/dt är noll respektive icke-noll.",
         setup_hint=r"""Sätt $P=\frac{(Bav)^2}{R_\Omega}$ i de två intervall där överlappningen ändras och $P=0$ annars. Använd
 
@@ -3760,11 +3795,14 @@ $$
 \varepsilon_{\mathrm{ems}}=\oint_C(\overline v\times\overline B)\cdot\mathrm d\overline\ell.
 $$
 
-På slingans rand är $\overline v=v\hat z$, $\mathrm d\overline\ell=a\,\mathrm d\phi\,\hat\phi$ och $\overline B=B_R\hat R+B_z\hat z$. Det axiella fältet ger ingen korsprodukt med hastigheten. Bestäm i stället dipolfältets radiella komponent vid $R=a$:
+På slingans rand är $\overline v=v\hat z$, $\mathrm d\overline\ell=a\,\mathrm d\phi\,\hat\phi$ och $\overline B=B_R\hat R+B_z\hat z$. Det axiella fältet ger ingen korsprodukt med hastigheten. På randen är avståndet till dipolen $s=\sqrt{a^2+z^2}$ och $\hat r=(a\hat R+z\hat z)/s$. Använd dipolfältet i vektorform, som i 9.4(a):
 
 $$
-B_R\approx\frac{3\mu_0ma}{4\pi z^4}.
-$$""",
+\overline B=\frac{\mu_0}{4\pi s^3}
+\left[3(\overline m\cdot\hat r)\hat r-\overline m\right].
+$$
+
+Projicera på $\hat R$. I det första bidraget ger skalärprodukten $\overline m\cdot\hat r$ en faktor $mz/s$ och projektionen av $\hat r$ en faktor $a/s$. Förenkla därefter för $a\ll z$ och behåll det ledande bidraget till $B_R$.""",
             r"""Använd $\hat z\times\hat R=\hat\phi$. Med samma positiva omloppsriktning som i (a) blir
 
 $$
@@ -3783,14 +3821,14 @@ $$
 
 och kan därför inte förklara rörelse-emk:n.""",
         ),
-        common_pitfall='Att kasta bort det radiella fältet innan rörelseintegralen beräknas eller lägga ihop de två beskrivningssätten som två separata spänningskällor. De beskriver samma fysik.',
+        common_pitfall=r"""Axelfältet räcker som ledande approximation för flödet genom den lilla slingan. I rörelseintegralen behövs däremot fältet på randen, där $B_R$ är litet men bidrar till $\overline v\times\overline B$. Om du sätter $R=0$ i det steget försvinner hela bidraget.""",
         setup_hint=r"""Flödesvägen: derivera $\frac{\mu_0ma^2}{2z^3}$ med
 
 $$
 \frac{\mathrm dz}{\mathrm dt}=v
 $$
 
-och använd minustecknet i Faradays lag. Rörelsevägen: multiplicera $vB_R$ vid $R=a$ med $2\pi a$.""",
+och använd minustecknet i Faradays lag. Rörelsevägen: multiplicera $vB_R$ vid $R=a$ med $2\pi a$ när du har projicerat dipolfältet på $\hat R$. Som alternativ till konstantfältapproximationen i (a) kan du återanvända hela skivintegralen från 9.4(a) med mottagarradie $a$, avstånd $z$ och det givna dipolmomentet $m$. Derivera flödet med avseende på tiden och ta sedan gränsen $a\ll z$.""",
         geometry_hint='Dipolen ligger i origo och slingan i ett plan vinkelrätt mot z-axeln. Positiv v betyder rörelse bort från dipolen; negativ v betyder rörelse mot den. Farten och magnetmomentet kan vändas oberoende.',
     ),
 
@@ -3840,7 +3878,7 @@ Fältet är homogent, så $J_{F,n}=I_F/A$. Lägg märke till att plattavståndet
             r"""Integralen av $\overline J_F$ över plattarean ska exakt ge den ledningsström i(t) som kommer fram i ledaren.""",
             r"""$\overline J_F$ ska ha samma sinusform och fas som den givna strömmen i(t), inte som plattspänningen i allmänhet.""",
         ),
-        common_pitfall=r"""Att först integrera strömmen till Q(t) och sedan tappa bort att tidsderivatan i $\overline J_F$ tar tillbaka den ursprungliga strömfunktionen.""",
+        common_pitfall=r"""Gauss lag kopplar plattans laddning till flödet genom en sluten box. För förskjutningsströmmen behöver du flödet genom den öppna ytan i gapet. Identifiera vilken boxyta som ensam ger Gaussflödet och ta sedan tidsderivatan genom just den ytan med normalen fixerad.""",
     ),
     "RadialChargeExpansionMaxwellTest": G(
         problem_id="10.3",
@@ -3859,7 +3897,7 @@ Tidsändringen av D-flödet ger $4\pi r^2J_{F,r}=\mathrm dQ_{\mathrm{in}}/\mathr
         learning_goal="Använd sfärisk symmetri och kontinuitet för att förstå hur ledningsström och förskjutningsström kan ta ut varandra i Ampère–Maxwells lag.",
         concepts=("sfärisk symmetri", "kontinuitetsekvationen", "Ampère–Maxwells lag"),
         start_here=(
-            r"""Börja med $\oint_S\overline B\cdot\mathrm d\overline S=0$ på en sfär. Sfärisk symmetri tillåter bara ett radiellt fält, vilket då måste vara noll. För del (b), kombinera laddningsbevarande $\oint_S\overline J\cdot\mathrm d\overline S=-\mathrm dQ_{\mathrm{in}}/\mathrm dt$ med Gauss lag $\oint_S\overline D\cdot\mathrm d\overline S=Q_{\mathrm{in}}$ på samma fasta sfär."""
+            r"""Börja med $\oint_S\overline B\cdot\mathrm d\overline S=0$ på en sfär. Vilken fältriktning är förenlig med sfärisk symmetri? Undersök sedan vad den riktningen innebär för flödets tecken över sfären. För del (b), kombinera laddningsbevarande $\oint_S\overline J\cdot\mathrm d\overline S=-\mathrm dQ_{\mathrm{in}}/\mathrm dt$ med Gauss lag $\oint_S\overline D\cdot\mathrm d\overline S=Q_{\mathrm{in}}$ på samma fasta sfär."""
         ),
         hint_titles=(
             'Del (a) · Pröva ett radiellt magnetfält',
@@ -3874,7 +3912,7 @@ $$
 \oint_{S_r}\overline B\cdot\mathrm d\overline S=0.
 $$
 
-Sfärisk symmetri tillåter högst ett radiellt fält med samma signerade komponent $B_r$ över hela sfären. Om den komponenten vore skild från noll skulle hela ytan bidra med samma tecken. Noll nettoflöde kräver därför $B_r=0$ på varje sfär.""",
+Sfärisk symmetri tillåter högst ett radiellt fält med samma signerade komponent $B_r$ över hela sfären. Om den komponenten vore skild från noll, vilka delar av sfären skulle då kunna bidra med motsatt tecken? Dra slutsatsen från att det totala magnetiska flödet är noll.""",
             r"""För del (b), välj en fast sfär med radie $r>0$. Laddningsbevarande säger att utåtriktad ström minskar laddningen innanför:
 
 $$
@@ -3917,13 +3955,13 @@ $$
 +\frac{\mathrm d}{\mathrm dt}\int_S\overline D\cdot\mathrm d\overline S.
 $$
 
-Här är $S$ en fast yta med rand $C$, till skillnad från den slutna sfären $S_r$ ovan. Strömtätheterna tar ut varandra i varje punkt, så deras bidrag genom $S$ tar också ut varandra. Därmed uppfyller $B=0$ från del (a) även Ampère–Maxwells lag.""",
+Här är $S$ en fast yta med rand $C$, till skillnad från den slutna sfären $S_r$ ovan. Strömtätheterna tar ut varandra i varje punkt, så deras bidrag genom $S$ tar också ut varandra. Därmed uppfyller $B=0$ från del (a) även Ampère–Maxwells lag. Gå tillbaka till uttrycket för $Q_{\mathrm{in}}$ och för in tidsderivatan under integralen vid fast $r$ för att skriva båda strömtätheterna i termer av $\rho$. Kontrollera också Faradays lag: det radiella elektriska fältet beror bara på radien vid varje tidpunkt och har noll cirkulation längs en sluten väg.""",
         ),
         self_checks=(
             r"""Trots att de verkliga laddningarna rör sig kan $B=0$ vara en lösning eftersom förskjutningsströmmen exakt kompenserar den radiella ledningsströmmen i Ampère–Maxwells lag.""",
             "Resultatet får inte bryta sfärisk symmetri genom att välja någon särskild axel eller azimutal riktning.",
         ),
-        common_pitfall=r"Att resonera 'rörliga laddningar ger alltid $B\ne0$' utan att först kontrollera vad full sfärisk symmetri och Maxwells förskjutningsström tillåter.",
+        common_pitfall=r"""Noll nettoflöde genom en sluten sfär kan i allmänhet förekomma även om fältet är skilt från noll. Här gör sfärisk symmetri att ett radiellt fält har samma signerade normalkomponent över hela sfären. I (b) ska lednings- och förskjutningsströmmen jämföras vid samma fasta radie och med samma utåtnormal.""",
         visualization_note="Det mest värdefulla här är ett konceptdiagram som visar J och J_F som lika stora och motriktade radiella fält, snarare än en vanlig B-fältgraf.",
     ),
 }
